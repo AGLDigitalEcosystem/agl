@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGL Digital Ecosystem</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --forest-green: #1a472a;
+            --forest-green-light: #235238;
+            --maroon: #800000;
+            --maroon-light: #990000;
+            --gold: #d4af37;
+            --gold-light: #e8c547;
+            --white: #ffffff;
+            --off-white: #f8f9fa;
+            --text-dark: #333333;
+            --shadow: 0 4px 20px rgba(0,0,0,0.15);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.1);
+            --radius: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6; color: var(--text-dark); background: var(--white); overflow-x: hidden;
+        }
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        .main-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .forest-green-bg { background: var(--forest-green); }
+        .maroon-bg { background: var(--maroon); }
+        .white-bg { background: var(--white); }
+        .gold-text { color: var(--gold); }
+        .border-gold { border: 2px solid var(--gold); }
+        .border-bottom-gold { border-bottom: 2px solid var(--gold); }
+        .border-top-gold { border-top: 2px solid var(--gold); }
+        .border-maroon { border: 2px solid var(--maroon); }
+        .forest-green-border { border: 2px solid var(--forest-green); }
+
+        /* TOP BAR */
+        .top-bar { padding: 10px 0; font-size: 0.85rem; }
+        .top-bar .main-container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+        .top-left { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+        .top-left span { display: inline-flex; align-items: center; gap: 5px; }
+        .top-right { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .top-tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .lang-select { background: transparent; padding: 4px 8px; border-radius: var(--radius); cursor: pointer; font-size: 0.85rem; }
+        .top-tools a, .top-tools i { font-size: 0.85rem; }
+        .top-tools a:hover, .top-tools i:hover { color: var(--gold-light); }
+        .highlight-aep { background: var(--maroon); padding: 4px 10px; border-radius: var(--radius); border: 1px solid var(--gold); }
+        .top-social { display: flex; gap: 12px; }
+        .top-social a { font-size: 1rem; transition: var(--transition); }
+        .top-social a:hover { color: var(--gold-light); transform: translateY(-2px); }
+
+        /* HEADER */
+        header { position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; min-height: 70px; }
+        .logo-link { display: flex; align-items: center; gap: 12px; }
+        .site-logo { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; border: 2px solid var(--gold); }
+        .logo-link h1 { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+        .logo-link h1 span { display: block; font-size: 0.75rem; font-weight: 300; color: var(--white); letter-spacing: 2px; }
+        .nav-links { display: flex; align-items: center; gap: 5px; }
+        .nav-links > li > a { display: flex; align-items: center; gap: 5px; padding: 10px 14px; font-size: 0.9rem; font-weight: 500; border-radius: var(--radius); transition: var(--transition); }
+        .nav-links > li > a:hover { background: rgba(212, 175, 55, 0.15); }
+        .dropdown { position: relative; }
+        .dropdown-content {
+            position: absolute; top: 100%; left: 0; min-width: 280px; background: var(--maroon);
+            border: 2px solid var(--gold); border-radius: var(--radius); box-shadow: var(--shadow);
+            opacity: 0; visibility: hidden; transform: translateY(10px); transition: var(--transition);
+            z-index: 1001; padding: 8px 0;
+        }
+        .dropdown:hover .dropdown-content, .dropdown.active .dropdown-content { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-content li a { display: block; padding: 10px 18px; font-size: 0.88rem; transition: var(--transition); }
+        .dropdown-content li a:hover { background: rgba(212, 175, 55, 0.2); padding-left: 24px; }
+        .menu-toggle {
+            display: none; background: transparent; border: 2px solid var(--gold); color: var(--gold);
+            font-size: 1.4rem; padding: 8px 12px; border-radius: var(--radius); cursor: pointer; transition: var(--transition);
+        }
+        .menu-toggle:hover { background: rgba(212, 175, 55, 0.2); }
+
+        /* HERO */
+        .hero-section { 
+            padding: 60px 20px; 
+            background: linear-gradient(rgba(26, 71, 42, 0.85), rgba(128, 0, 0, 0.85)), url('/mnt/agents/upload/WhatsApp Image 2026-04-07 at 14.02.43.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        .hero-container { max-width: 900px; margin: 0 auto; text-align: center; padding: 40px; border-radius: var(--radius-lg); background: rgba(26, 71, 42, 0.92); box-shadow: var(--shadow); border: 2px solid var(--gold); }
+        .tagline { font-size: 2.5rem; font-weight: 800; margin-bottom: 25px; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        .vision-mission-box { padding: 25px; border-radius: var(--radius); margin-bottom: 20px; text-align: left; }
+        .vision-mission-box h2 { font-size: 1.3rem; margin-bottom: 15px; text-align: center; }
+        .hero-item { font-size: 1.1rem; margin-bottom: 10px; padding: 8px 0; }
+        .philosophy-strip { padding: 18px; border-radius: var(--radius); margin-bottom: 20px; }
+        .philosophy-strip h2 { font-size: 1.15rem; font-weight: 600; }
+        .sectors-grid { padding: 25px; border-radius: var(--radius); margin-bottom: 25px; }
+        .sector-title { font-size: 1.3rem; margin-bottom: 10px; }
+        .sector-list { font-size: 1.1rem; font-weight: 500; }
+        .cta-area { margin: 30px 0 15px; }
+        .cta-btn {
+            display: inline-block; padding: 14px 40px; font-size: 1.1rem; font-weight: 700;
+            border-radius: 50px; cursor: pointer; transition: var(--transition); text-transform: uppercase;
+            letter-spacing: 1px; border: 2px solid var(--gold);
+        }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4); background: var(--maroon-light); }
+        .powered-by { font-size: 0.9rem; font-style: italic; margin-top: 15px; }
+
+        /* COMPANY */
+        .company-info { padding: 60px 20px; }
+        .company-info .main-container > h2 { font-size: 2rem; text-align: center; margin-bottom: 10px; }
+        .company-info .main-container > p { text-align: center; margin-bottom: 40px; font-size: 1.05rem; }
+        .company-block { background: var(--white); border-radius: var(--radius-lg); padding: 30px; margin-bottom: 30px; box-shadow: var(--shadow-sm); transition: var(--transition); }
+        .company-block:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+        .company-block-title { font-size: 1.4rem; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+        .company-block-text { font-size: 1rem; line-height: 1.8; margin-bottom: 20px; }
+        .company-block-simple { background: var(--off-white); border-radius: var(--radius); padding: 25px; margin-bottom: 20px; border-left: 4px solid var(--gold); }
+        .company-block-simple h4 { font-size: 1.2rem; margin-bottom: 10px; }
+        .company-block-simple p { font-size: 0.95rem; line-height: 1.7; }
+        .doc-block { border-radius: var(--radius); padding: 20px; margin-top: 20px; }
+        .doc-title { font-size: 1.1rem; margin-bottom: 10px; }
+        .doc-status { font-size: 0.9rem; margin-bottom: 15px; opacity: 0.9; }
+        .doc-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .doc-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: var(--radius); font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: var(--transition); border: 2px solid var(--gold); }
+        .download-btn { background: var(--forest-green); }
+        .download-btn:hover { background: var(--forest-green-light); transform: translateY(-2px); }
+        .upload-btn { background: transparent; position: relative; cursor: pointer; }
+        .upload-btn:hover { background: rgba(212, 175, 55, 0.15); }
+
+        /* SHOP */
+        #agl-shop { background: var(--white); }
+        .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 30px; }
+        .shop-block { background: var(--white); border-radius: var(--radius-lg); padding: 25px; box-shadow: var(--shadow-sm); transition: var(--transition); display: flex; flex-direction: column; }
+        .shop-block:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+        .shop-block-title { font-size: 1.2rem; margin-bottom: 12px; }
+        .shop-block-text { font-size: 0.95rem; line-height: 1.7; flex-grow: 1; margin-bottom: 15px; }
+
+        /* AEP */
+        .aep-section { padding: 60px 20px; }
+        .aep-heading { font-size: 2rem; text-align: center; margin-bottom: 10px; }
+        .aep-intro { text-align: center; margin-bottom: 30px; font-size: 1.05rem; }
+        .aep-program-list { max-width: 700px; margin: 0 auto 40px; background: rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 25px; border: 1px solid var(--gold); }
+        .aep-program-list li { padding: 12px 15px; font-size: 1.05rem; border-bottom: 1px solid rgba(212, 175, 55, 0.3); transition: var(--transition); }
+        .aep-program-list li:last-child { border-bottom: none; }
+        .aep-program-list li:hover { background: rgba(212, 175, 55, 0.1); padding-left: 25px; border-radius: var(--radius); }
+        .aep-form-box { max-width: 700px; margin: 0 auto; padding: 35px; border-radius: var(--radius-lg); }
+        .aep-form-box h3 { font-size: 1.5rem; text-align: center; margin-bottom: 25px; }
+        .aep-field { margin-bottom: 20px; }
+        .aep-field label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.95rem; }
+        .aep-input { width: 100%; padding: 12px 15px; border-radius: var(--radius); background: rgba(255,255,255,0.1); font-size: 1rem; transition: var(--transition); outline: none; }
+        .aep-input:focus { background: rgba(255,255,255,0.15); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3); }
+        .aep-input option { background: var(--maroon); color: var(--gold); }
+        .aep-google-link-box { padding: 20px; border-radius: var(--radius); margin-bottom: 20px; text-align: center; }
+        .aep-google-link-box p { margin-bottom: 12px; font-size: 1rem; }
+        .aep-payment-box { padding: 20px; border-radius: var(--radius); margin: 25px 0; }
+        .aep-payment-box p { margin-bottom: 8px; }
+        .aep-submit-btn { width: 100%; padding: 14px; font-size: 1.1rem; margin-top: 10px; }
+        .aep-confirmation { padding: 25px; border-radius: var(--radius); text-align: center; margin-top: 20px; }
+        .aep-form-note { text-align: center; margin-bottom: 20px; font-size: 0.95rem; opacity: 0.9; }
+
+        /* CONTACT */
+        #privacy-policy, #contact-agl { padding: 60px 20px; }
+        #contact-agl { background: var(--off-white); }
+        .contact-info p { padding: 10px 0; font-size: 1rem; border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
+        .contact-info p:last-child { border-bottom: none; }
+        .contact-info a:hover { text-decoration: underline; }
+
+        /* FOOTER */
+        footer { padding: 50px 20px 0; }
+        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 35px; padding-bottom: 40px; }
+        .footer-col h4 { font-size: 1.15rem; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { font-size: 0.92rem; transition: var(--transition); display: inline-block; }
+        .footer-links a:hover { color: var(--gold-light); padding-left: 5px; }
+        .footer-social-box p { font-size: 0.95rem; }
+        .footer-social-icons a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 0.92rem; transition: var(--transition); }
+        .footer-social-icons a:hover { color: var(--gold-light); }
+        .footer-social-icons i { width: 20px; }
+        .copyright-bar { padding: 20px; text-align: center; }
+        .copyright-bar p { margin: 5px 0; }
+
+        /* SEARCH OVERLAY */
+        .search-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; display: none; justify-content: center; align-items: center; padding: 20px; }
+        .search-overlay.active { display: flex; }
+        .search-box { width: 100%; max-width: 600px; position: relative; }
+        .search-box input { width: 100%; padding: 18px 25px; font-size: 1.2rem; border: 2px solid var(--gold); border-radius: 50px; background: var(--maroon); color: var(--gold); outline: none; }
+        .search-box input::placeholder { color: rgba(212, 175, 55, 0.6); }
+        .search-close { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--gold); font-size: 1.3rem; cursor: pointer; }
+
+        /* SCROLL TOP */
+        .scroll-top { position: fixed; bottom: 25px; right: 25px; width: 45px; height: 45px; background: var(--maroon); border: 2px solid var(--gold); border-radius: 50%; color: var(--gold); font-size: 1.2rem; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 999; transition: var(--transition); box-shadow: var(--shadow); }
+        .scroll-top.visible { display: flex; }
+        .scroll-top:hover { background: var(--maroon-light); transform: translateY(-3px); }
+
+        /* NAV OVERLAY */
+        .nav-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1001; display: none; }
+        .nav-overlay.active { display: block; }
+
+        /* TABLET */
+        @media (max-width: 992px) {
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .tagline { font-size: 2rem; }
+            .top-bar .main-container { justify-content: center; text-align: center; }
+            .top-left, .top-right { justify-content: center; width: 100%; }
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            html { font-size: 15px; }
+            .top-bar { padding: 8px 0; font-size: 0.8rem; }
+            .top-left { flex-direction: column; gap: 5px; width: 100%; }
+            .top-right { flex-direction: column; gap: 8px; width: 100%; }
+            .top-tools { justify-content: center; gap: 8px; }
+            .top-social { justify-content: center; }
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: fixed; top: 0; right: -100%; width: 80%; max-width: 320px; height: 100vh;
+                background: var(--maroon); flex-direction: column; align-items: flex-start;
+                padding: 80px 20px 30px; gap: 0; transition: right 0.35s ease; overflow-y: auto;
+                box-shadow: -5px 0 25px rgba(0,0,0,0.3); z-index: 1002;
+            }
+            .nav-links.active { right: 0; }
+            .nav-links > li { width: 100%; border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
+            .nav-links > li > a { padding: 14px 10px; font-size: 1rem; width: 100%; justify-content: space-between; }
+            .dropdown-content {
+                position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none;
+                border: none; border-left: 3px solid var(--gold); border-radius: 0;
+                background: rgba(0,0,0,0.15); min-width: 100%; display: none; margin-top: 5px;
+            }
+            .dropdown.active .dropdown-content { display: block; }
+            .dropdown > a::after { content: "\f107"; font-family: "Font Awesome 6 Free"; font-weight: 900; transition: transform 0.3s; }
+            .dropdown.active > a::after { transform: rotate(180deg); }
+            .dropdown-content li a { padding: 10px 15px; font-size: 0.9rem; }
+            .hero-section { padding: 40px 15px; }
+            .hero-container { padding: 25px 20px; }
+            .tagline { font-size: 1.6rem; }
+            .vision-mission-box { padding: 18px; }
+            .hero-item { font-size: 1rem; }
+            .philosophy-strip h2 { font-size: 1rem; }
+            .cta-btn { padding: 12px 30px; font-size: 1rem; }
+            .company-info { padding: 40px 15px; }
+            .company-block { padding: 20px; }
+            .company-block-title { font-size: 1.2rem; }
+            .doc-actions { flex-direction: column; }
+            .doc-btn { width: 100%; justify-content: center; }
+            .aep-section { padding: 40px 15px; }
+            .aep-heading { font-size: 1.6rem; }
+            .aep-program-list { padding: 18px; }
+            .aep-form-box { padding: 25px 20px; }
+            .aep-form-box h3 { font-size: 1.3rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+            .footer-col h4 { display: block; }
+            .footer-social-icons a { justify-content: center; }
+            .copyright-bar p { font-size: 0.85rem; }
+        }
+
+        /* SMALL MOBILE */
+        @media (max-width: 480px) {
+            .logo-link h1 { font-size: 1.2rem; }
+            .site-logo { width: 40px; height: 40px; }
+            .tagline { font-size: 1.3rem; }
+            .sector-list { font-size: 0.95rem; }
+            .aep-program-list li { font-size: 0.95rem; padding: 10px; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .company-block, .shop-block { animation: fadeInUp 0.6s ease forwards; }
+    
+        /* PERSON CARD STYLES for Administration & Governance */
+        .person-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--gold);
+            border-radius: var(--radius);
+            padding: 15px;
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+        .person-card:hover {
+            background: rgba(212, 175, 55, 0.08);
+            transform: translateX(5px);
+        }
+        .person-photo-frame {
+            width: 80px;
+            height: 100px;
+            min-width: 80px;
+            border: 2px solid var(--gold);
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .person-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .person-photo-frame .photo-placeholder {
+            font-size: 2rem;
+            color: var(--gold);
+            opacity: 0.5;
+        }
+        .person-info {
+            flex: 1;
+        }
+        .person-info p {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .person-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .person-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 14px;
+            border-radius: var(--radius);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--gold);
+        }
+        .person-btn:hover {
+            transform: translateY(-2px);
+        }
+        .person-download-btn {
+            background: var(--forest-green);
+            color: var(--gold);
+        }
+        .person-download-btn:hover {
+            background: var(--forest-green-light);
+        }
+        .person-upload-btn {
+            background: transparent;
+            color: var(--gold);
+            position: relative;
+            cursor: pointer;
+        }
+        .person-upload-btn:hover {
+            background: rgba(212, 175, 55, 0.15);
+        }
+        .photo-status {
+            font-size: 0.8rem;
+            margin-top: 6px;
+            opacity: 0.9;
+            min-height: 18px;
+        }
+        .board-section-title {
+            font-size: 1.25rem;
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .board-section-title:first-of-type {
+            margin-top: 0;
+        }
+        /* Mobile adjustments for person cards */
+        @media (max-width: 768px) {
+            .person-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 12px;
+            }
+            .person-photo-frame {
+                width: 70px;
+                height: 90px;
+            }
+            .person-actions {
+                justify-content: center;
+            }
+        }
+
+        /* ===== TEMPLATE ADDITIONS ===== */
+        /* All new templates use existing brand colors: --forest-green, --maroon, --gold */
+
+        /* TESTIMONIALS CAROUSEL */
+        .testimonials-section { padding: 60px 20px; background: linear-gradient(135deg, var(--off-white) 0%, #fff8e1 100%); }
+        .testimonials-section .main-container > h2 { font-size: 2rem; text-align: center; margin-bottom: 10px; }
+        .testimonials-section .main-container > p { text-align: center; margin-bottom: 40px; font-size: 1.05rem; color: var(--text-dark); }
+        .testimonial-carousel { position: relative; max-width: 800px; margin: 0 auto; overflow: hidden; }
+        .testimonial-track { display: flex; transition: transform 0.5s ease; }
+        .testimonial-card { min-width: 100%; padding: 0 15px; box-sizing: border-box; }
+        .testimonial-inner { background: var(--white); border-radius: var(--radius-lg); padding: 35px; box-shadow: var(--shadow); border: 2px solid var(--gold); text-align: center; }
+        .testimonial-avatar { width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--gold); margin: 0 auto 15px; object-fit: cover; background: var(--forest-green); display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--gold); }
+        .testimonial-text { font-size: 1.05rem; line-height: 1.8; margin-bottom: 15px; font-style: italic; color: var(--text-dark); }
+        .testimonial-author { font-weight: 700; color: var(--maroon); font-size: 1.1rem; }
+        .testimonial-role { font-size: 0.9rem; color: var(--forest-green); }
+        .testimonial-stars { color: var(--gold); margin-bottom: 10px; font-size: 1.1rem; }
+        .carousel-nav { display: flex; justify-content: center; gap: 12px; margin-top: 25px; }
+        .carousel-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--gold); background: transparent; cursor: pointer; transition: var(--transition); }
+        .carousel-dot.active { background: var(--gold); }
+        .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: var(--maroon); border: 2px solid var(--gold); color: var(--gold); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1rem; transition: var(--transition); z-index: 10; }
+        .carousel-btn:hover { background: var(--maroon-light); }
+        .carousel-btn.prev { left: 5px; }
+        .carousel-btn.next { right: 5px; }
+
+        /* STATS COUNTER */
+        .stats-section { padding: 60px 20px; background: var(--forest-green); }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; }
+        .stat-card { text-align: center; padding: 30px 20px; border-radius: var(--radius-lg); border: 2px solid var(--gold); background: rgba(255,255,255,0.05); transition: var(--transition); }
+        .stat-card:hover { transform: translateY(-5px); background: rgba(212, 175, 55, 0.1); }
+        .stat-icon { font-size: 2.5rem; margin-bottom: 12px; }
+        .stat-number { font-size: 2.5rem; font-weight: 800; color: var(--gold); line-height: 1; }
+        .stat-label { font-size: 1rem; margin-top: 8px; color: var(--white); opacity: 0.9; }
+
+        /* AEP PROGRAM CARDS */
+        .aep-cards-section { padding: 40px 20px 20px; background: var(--white); }
+        .aep-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 30px; }
+        .aep-card { background: var(--white); border-radius: var(--radius-lg); padding: 25px; border: 2px solid var(--forest-green); box-shadow: var(--shadow-sm); transition: var(--transition); text-align: center; position: relative; overflow: hidden; }
+        .aep-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: var(--gold); }
+        .aep-card-badge { position: absolute; top: 0; right: 0; background: var(--maroon); color: var(--gold); padding: 5px 12px; font-size: 0.75rem; font-weight: 700; border-bottom-left-radius: var(--radius); }
+        .aep-card-icon { font-size: 2.5rem; margin-bottom: 12px; }
+        .aep-card-title { font-size: 1.15rem; margin-bottom: 8px; }
+        .aep-card-desc { font-size: 0.9rem; line-height: 1.6; margin-bottom: 15px; }
+        .aep-card-btn { display: inline-block; padding: 8px 20px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; border: 2px solid var(--gold); cursor: pointer; transition: var(--transition); }
+        .aep-card-btn:hover { background: var(--maroon); color: var(--gold); }
+
+        /* FAQ ACCORDION */
+        .faq-section { padding: 60px 20px; background: var(--off-white); }
+        .faq-section .main-container > h2 { font-size: 2rem; text-align: center; margin-bottom: 10px; }
+        .faq-section .main-container > p { text-align: center; margin-bottom: 40px; font-size: 1.05rem; }
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item { background: var(--white); border-radius: var(--radius); margin-bottom: 12px; border: 2px solid var(--forest-green); overflow: hidden; transition: var(--transition); }
+        .faq-item.active { border-color: var(--gold); box-shadow: var(--shadow-sm); }
+        .faq-question { width: 100%; padding: 18px 22px; background: transparent; border: none; text-align: left; font-size: 1rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: var(--transition); }
+        .faq-question:hover { background: rgba(212, 175, 55, 0.05); }
+        .faq-question i { transition: transform 0.3s ease; color: var(--gold); }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; padding: 0 22px; }
+        .faq-item.active .faq-answer { max-height: 300px; padding: 0 22px 18px; }
+        .faq-answer p { font-size: 0.95rem; line-height: 1.7; color: var(--text-dark); }
+
+        /* TIMELINE */
+        .timeline-section { padding: 60px 20px; background: var(--white); }
+        .timeline-section .main-container > h2 { font-size: 2rem; text-align: center; margin-bottom: 10px; }
+        .timeline-section .main-container > p { text-align: center; margin-bottom: 40px; font-size: 1.05rem; }
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; padding-left: 30px; }
+        .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--forest-green), var(--gold), var(--maroon)); border-radius: 3px; }
+        .timeline-item { position: relative; margin-bottom: 30px; padding-left: 30px; }
+        .timeline-dot { position: absolute; left: -26px; top: 5px; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); border: 3px solid var(--forest-green); z-index: 2; }
+        .timeline-content { background: var(--white); border-radius: var(--radius-lg); padding: 22px; border: 2px solid var(--gold); box-shadow: var(--shadow-sm); transition: var(--transition); }
+        .timeline-content:hover { transform: translateX(5px); box-shadow: var(--shadow); }
+        .timeline-year { display: inline-block; background: var(--maroon); color: var(--gold); padding: 4px 14px; border-radius: 50px; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; border: 1px solid var(--gold); }
+        .timeline-title { font-size: 1.15rem; margin-bottom: 6px; }
+        .timeline-desc { font-size: 0.95rem; line-height: 1.6; }
+
+        /* GALLERY GRID */
+        .gallery-section { padding: 60px 20px; background: linear-gradient(135deg, var(--off-white) 0%, #e8f5e9 100%); }
+        .gallery-section .main-container > h2 { font-size: 2rem; text-align: center; margin-bottom: 10px; }
+        .gallery-section .main-container > p { text-align: center; margin-bottom: 40px; font-size: 1.05rem; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+        .gallery-item { position: relative; border-radius: var(--radius-lg); overflow: hidden; border: 2px solid var(--gold); cursor: pointer; aspect-ratio: 4/3; background: var(--forest-green); transition: var(--transition); }
+        .gallery-item:hover { transform: scale(1.03); box-shadow: var(--shadow); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay { position: absolute; inset: 0; background: rgba(26, 71, 42, 0.7); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay i { color: var(--gold); font-size: 2rem; }
+
+        /* LIGHTBOX */
+        .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 3000; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .lightbox.active { display: flex; }
+        .lightbox-img { max-width: 90%; max-height: 85vh; border: 3px solid var(--gold); border-radius: var(--radius-lg); }
+        .lightbox-close { position: absolute; top: 20px; right: 30px; background: none; border: none; color: var(--gold); font-size: 2rem; cursor: pointer; }
+        .lightbox-caption { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--gold); font-size: 1.1rem; text-align: center; background: rgba(128,0,0,0.8); padding: 8px 20px; border-radius: var(--radius); border: 1px solid var(--gold); }
+
+        /* NEWSLETTER BAR */
+        .newsletter-bar { padding: 50px 20px; background: var(--maroon); border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); }
+        .newsletter-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+        .newsletter-inner h3 { font-size: 1.6rem; margin-bottom: 8px; }
+        .newsletter-inner p { font-size: 1rem; margin-bottom: 20px; opacity: 0.9; }
+        .newsletter-form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .newsletter-input { flex: 1; min-width: 250px; padding: 14px 20px; border-radius: 50px; border: 2px solid var(--gold); background: rgba(255,255,255,0.1); color: var(--gold); font-size: 1rem; outline: none; }
+        .newsletter-input::placeholder { color: rgba(212, 175, 55, 0.6); }
+        .newsletter-btn { padding: 14px 30px; border-radius: 50px; border: 2px solid var(--gold); background: var(--forest-green); color: var(--gold); font-size: 1rem; font-weight: 700; cursor: pointer; transition: var(--transition); }
+        .newsletter-btn:hover { background: var(--forest-green-light); transform: translateY(-2px); }
+        .newsletter-success { display: none; margin-top: 15px; padding: 12px; border-radius: var(--radius); background: rgba(255,255,255,0.1); border: 1px solid var(--gold); }
+
+        /* CONTACT FORM ENHANCED */
+        .contact-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        .contact-form-grid .aep-field { margin-bottom: 0; }
+        .contact-form-grid .aep-field.full-width { grid-column: 1 / -1; }
+        .contact-form-grid textarea { min-height: 120px; resize: vertical; }
+        @media (max-width: 768px) { .contact-form-grid { grid-template-columns: 1fr; } }
+
+        /* MODAL */
+        .agl-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 2500; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .agl-modal.active { display: flex; }
+        .agl-modal-content { background: var(--white); border-radius: var(--radius-lg); max-width: 500px; width: 100%; border: 3px solid var(--gold); box-shadow: var(--shadow); overflow: hidden; animation: modalIn 0.3s ease; }
+        @keyframes modalIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .agl-modal-header { background: var(--maroon); padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .agl-modal-header h3 { font-size: 1.3rem; }
+        .agl-modal-close { background: none; border: none; color: var(--gold); font-size: 1.5rem; cursor: pointer; }
+        .agl-modal-body { padding: 25px; }
+        .agl-modal-body p { font-size: 1rem; line-height: 1.7; margin-bottom: 15px; color: var(--text-dark); }
+        .agl-modal-footer { padding: 15px 25px; background: var(--off-white); display: flex; justify-content: flex-end; gap: 10px; }
+        .modal-btn { padding: 10px 24px; border-radius: var(--radius); border: 2px solid var(--gold); font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
+        .modal-btn-primary { background: var(--forest-green); color: var(--gold); }
+        .modal-btn-secondary { background: transparent; color: var(--maroon); }
+        .modal-btn:hover { transform: translateY(-2px); }
+
+        /* SKELETON LOADING */
+        .skeleton { background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%); background-size: 200% 100%; animation: skeleton-loading 1.5s infinite; border-radius: 4px; }
+        @keyframes skeleton-loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        .skeleton-text { height: 16px; margin-bottom: 8px; }
+        .skeleton-title { height: 24px; width: 60%; margin-bottom: 12px; }
+        .skeleton-circle { width: 60px; height: 60px; border-radius: 50%; }
+        .skeleton-card { height: 180px; border-radius: var(--radius-lg); }
+
+        /* SCROLL REVEAL */
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* BADGE COMPONENT */
+        .agl-badge { display: inline-block; padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 700; border: 1px solid var(--gold); }
+        .badge-maroon { background: var(--maroon); color: var(--gold); }
+        .badge-green { background: var(--forest-green); color: var(--gold); }
+        .badge-gold { background: var(--gold); color: var(--maroon); }
+
+        /* ALERT COMPONENT */
+        .agl-alert { padding: 15px 20px; border-radius: var(--radius); margin-bottom: 15px; display: flex; align-items: center; gap: 12px; border-left: 4px solid; }
+        .alert-success { background: rgba(26, 71, 42, 0.1); border-color: var(--forest-green); color: var(--forest-green); }
+        .alert-warning { background: rgba(212, 175, 55, 0.15); border-color: var(--gold); color: #8a6d1f; }
+        .alert-info { background: rgba(128, 0, 0, 0.1); border-color: var(--maroon); color: var(--maroon); }
+</style>
+<base target="_blank">
+<base target="_blank">
+<base target="_blank">
+<base target="_blank">
+</head>
+<body class="white-bg">
+
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-box">
+            <input type="text" placeholder="Search AGL..." id="searchInput">
+            <button class="search-close" onclick="toggleSearch()"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <div class="nav-overlay" id="navOverlay" onclick="toggleMenu()"></div>
+
+    <!-- TOP BAR -->
+    <div class="top-bar forest-green-bg border-bottom-gold">
+        <div class="main-container">
+            <div class="top-left gold-text">
+                <span id="english-date"></span> | <span id="bangla-date"></span>
+                <span><i class="fas fa-phone"></i> +8801901-372303</span>
+                <span><i class="fas fa-envelope"></i> info@anuprerona.com</span>
+            </div>
+            <div class="top-right">
+                <div class="top-tools">
+                    <select class="lang-select gold-text border-gold"><option>বাংলা</option><option>English</option></select>
+                    <i class="fas fa-search gold-text" onclick="toggleSearch()" style="cursor:pointer;"></i>
+                    <a href="#" class="gold-text">👤 Login</a>
+                    <a href="#" class="gold-text">📊 Dashboard</a>
+                    <a href="#aep-register" class="gold-text highlight-aep">📝 AEP Registration</a>
+                </div>
+                <div class="top-social">
+                    <a href="https://facebook.com/anupreronaagltv" target="_blank"><i class="fab fa-facebook gold-text"></i></a>
+                    <a href="https://youtube.com/@anupreronatv" target="_blank"><i class="fab fa-youtube gold-text"></i></a>
+                    <a href="https://tiktok.com/@anupreronaofficial" target="_blank"><i class="fab fa-tiktok gold-text"></i></a>
+                    <a href="https://wa.me/8801901372303" target="_blank"><i class="fab fa-whatsapp gold-text"></i></a>
+                    <a href="https://linkedin.com/company/anuprerona-global-limited" target="_blank"><i class="fab fa-linkedin gold-text"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER & MENU -->
+    <header class="maroon-bg border-bottom-gold">
+        <nav class="navbar main-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">
+                    <img src="images/AGL Official Logo.jpeg" alt="AGL Logo" class="site-logo">
+                    <h1 class="gold-text">AGL<span>ECOSYSTEM</span></h1>
+                </a>
+            </div>
+            <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="gold-text">🏠 Home</a></li>
+                <li class="dropdown">
+                    <a href="#" class="gold-text">🏢 Company</a>
+                    <ul class="dropdown-content maroon-bg border-gold">
+                        <li><a href="#about-agl" class="gold-text">📖 About AGL</a></li>
+                        <li><a href="#vision-mission" class="gold-text">🌟 Vision, Mission & Philosophy</a></li>
+                        <li><a href="#constitution" class="gold-text">📜 Constitution of AGL</a></li>
+                        <li><a href="#administration-governance" class="gold-text">🏛️ Administration & Governance</a></li>
+                        <li><a href="#documentation-transparency" class="gold-text">📂 Documentation & Transparency</a></li>
+                        <li><a href="#financial-transparency" class="gold-text">📊 Financial Transparency</a></li>
+                        <li><a href="#agl-journey" class="gold-text">🛣️ AGL Journey</a></li>
+                        <li><a href="#leadership-team" class="gold-text">👥 Leadership Team</a></li>
+                        <li><a href="#organizational-structure" class="gold-text">🏢 Organizational Structure</a></li>
+                        <li><a href="#partners-affiliations" class="gold-text">🤝 Partners & Affiliations</a></li>
+                        <li><a href="#awards-recognition" class="gold-text">🏆 Awards & Recognition</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="gold-text">🚀 AEP</a>
+                    <ul class="dropdown-content maroon-bg border-gold">
+                        <li><a href="#aep-sep" class="gold-text">🎓 SEP: Student Entrepreneur Program</a></li>
+                        <li><a href="#aep-wep" class="gold-text">👷 WEP: Worker Entrepreneur Program</a></li>
+                        <li><a href="#aep-hep" class="gold-text">🏠 HEP: Housewife Entrepreneur Program</a></li>
+                        <li><a href="#aep-pep" class="gold-text">💼 PEP: Professional Entrepreneur Program</a></li>
+                        <li><a href="#aep-rep" class="gold-text">🌟 REP: Respectful Entrepreneur Program</a></li>
+                        <li><a href="#aep-eep" class="gold-text">🌍 EEP: Expatriate Entrepreneur Program</a></li>
+                        <li><a href="#aep-bep" class="gold-text">🏢 BEP: Business Entrepreneur Program</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#asa-academy" class="gold-text">🎓 ASA</a>
+                    <ul class="dropdown-content maroon-bg border-gold">
+                        <li><a href="#asa-digital-skills" class="gold-text">💻 Digital Skills Courses</a></li>
+                        <li><a href="#asa-skill-based" class="gold-text">🛠️ Skill-Based Professional Courses</a></li>
+                        <li><a href="#asa-robotics" class="gold-text">🤖 Robotics & Technology Courses</a></li>
+                        <li><a href="#asa-language" class="gold-text">🌐 Language Courses</a></li>
+                        <li><a href="#asa-entrepreneur-excellence" class="gold-text">🚀 Entrepreneur Made Excellence</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#agl-shop" class="gold-text">🛒 AGL Online Shop</a>
+                    <ul class="dropdown-content maroon-bg border-gold">
+                        <li><a href="#shop-food" class="gold-text">🍔 Anuprerona Food</a></li>
+                        <li><a href="#shop-clothing" class="gold-text">👔 Anuprerona Clothing</a></li>
+                        <li><a href="#shop-shelter" class="gold-text">🏢 Anuprerona Shelter</a></li>
+                        <li><a href="#shop-healthcare" class="gold-text">❤️ Anuprerona Healthcare</a></li>
+                        <li><a href="#shop-education" class="gold-text">🎯 Anuprerona Education</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#web-solution" class="gold-text">🌐 Web Solution</a>
+                    <ul class="dropdown-content maroon-bg border-gold">
+                        <li><a href="#domain-services" class="gold-text">🌐 Domain Registration</a></li>
+                        <li><a href="#hosting-services" class="gold-text">🖥️ Web Hosting</a></li>
+                        <li><a href="#panel-services" class="gold-text">⚙️ Control Panel</a></li>
+                        <li><a href="#ssl-services" class="gold-text">🔒 SSL Certificate</a></li>
+                        <li><a href="#email-services" class="gold-text">📧 Business Email</a></li>
+                        <li><a href="#website-builder" class="gold-text">🛠️ Website Builder</a></li>
+                        <li><a href="#web-security" class="gold-text">🛡️ Web Security</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#privacy-policy" class="gold-text">🔒 Privacy & Contact</a>
+                    <ul class="dropdown-content maroon-bg border-gold">
+                        <li><a href="#privacy-policy" class="gold-text">🛡️ Privacy Policy</a></li>
+                        <li><a href="#contact-agl" class="gold-text">📞 Contact with AGL</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO BANNER -->
+    <main class="hero-section">
+        <div class="hero-container forest-green-border">
+            <h1 class="tagline gold-text">🏗️ Build Future Together</h1>
+            <div class="vision-mission-box maroon-bg border-gold">
+                <p class="gold-text hero-item">🌐 <strong>Vision:</strong> One Brand. One Name. One Network.</p>
+                <p class="gold-text hero-item">🚀 <strong>Mission:</strong> Empowering Youth Through Work.</p>
+            </div>
+            <div class="philosophy-strip forest-green-bg border-maroon">
+                <h2 class="gold-text">☪️ Core Philosophy: Ethical Islamic Ribba-Free Business</h2>
+            </div>
+            <div class="vision-mission-box maroon-bg border-gold">
+                <h2 class="gold-text">📖 The Divine Command</h2>
+                <p class="gold-text" style="font-size:1.3rem; margin:15px 0;">فَإِذَا قُضِيَتِ الصَّلَاةُ فَانتَشِرُوا فِي الْأَرْضِ وَابْتَغُوا مِن فَضْلِ اللَّهِ</p>
+                <p class="gold-text"><strong>Surah Al-Jumu'ah (62:10)</strong></p>
+                <p class="gold-text" style="margin-top:10px;">"অতঃপর যখন সালাত সমাপ্ত হবে, তখন তোমরা পৃথিবীতে ছড়িয়ে পড়ো এবং আল্লাহর অনুগ্রহ (জীবিকা) অন্বেষণ করো।"</p>
+            </div>
+            <div class="sectors-grid maroon-bg border-gold">
+                <h3 class="gold-text sector-title">🍛 Core of Business Sector</h3>
+                <p class="gold-text sector-list">Food | Clothes | Shelter | Healthcare | Education</p>
+            </div>
+            <div class="cta-area">
+                <button class="cta-btn maroon-bg gold-text border-gold" onclick="document.getElementById('aep-register').scrollIntoView({behavior:'smooth'})">
+                    🚀 REGISTER NOW FOR AEP
+                </button>
+            </div>
+            <p class="powered-by gold-text">Powered by: Anuprerona Global Limited</p>
+        </div>
+    </main>
+
+    <!-- TESTIMONIALS TEMPLATE -->
+    <section class="testimonials-section">
+        <div class="main-container">
+            <h2 class="gold-text">💬 What Our Entrepreneurs Say</h2>
+            <p style="color:var(--text-dark);">Real stories from real members of the AGL ecosystem.</p>
+            <div class="testimonial-carousel">
+                <button class="carousel-btn prev" onclick="moveCarousel(-1)"><i class="fas fa-chevron-left"></i></button>
+                <div class="testimonial-track" id="testimonialTrack">
+                    <div class="testimonial-card">
+                        <div class="testimonial-inner">
+                            <div class="testimonial-avatar"><i class="fas fa-user"></i></div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">"AGL's Student Entrepreneur Program gave me the skills and network to start my own digital marketing agency while still in university. The ethical business philosophy aligns perfectly with my values."</p>
+                            <p class="testimonial-author">Rahim Khan</p>
+                            <p class="testimonial-role">SEP Member — Dhaka</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-inner">
+                            <div class="testimonial-avatar"><i class="fas fa-user"></i></div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">"As a housewife, I never thought I could contribute financially. The HEP program showed me how to turn my cooking skills into a home-based food business. Now I supply to three local shops!"</p>
+                            <p class="testimonial-author">Fatima Begum</p>
+                            <p class="testimonial-role">HEP Member — Chattogram</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-inner">
+                            <div class="testimonial-avatar"><i class="fas fa-user"></i></div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">"The Worker Entrepreneur Program helped me transition from a factory worker to owning my own tailoring unit. AGL provided the training, funding guidance, and most importantly, a trusted brand name."</p>
+                            <p class="testimonial-author">Kamal Hossain</p>
+                            <p class="testimonial-role">WEP Member — Narayanganj</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-inner">
+                            <div class="testimonial-avatar"><i class="fas fa-user"></i></div>
+                            <div class="testimonial-stars">★★★★★</div>
+                            <p class="testimonial-text">"Being an expatriate in Saudi Arabia, the EEP program connected me with AGL's network back home. I now run a successful import-export business between KSA and Bangladesh."</p>
+                            <p class="testimonial-author">Mohammad Ali</p>
+                            <p class="testimonial-role">EEP Member — Riyadh, KSA</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-btn next" onclick="moveCarousel(1)"><i class="fas fa-chevron-right"></i></button>
+                <div class="carousel-nav">
+                    <button class="carousel-dot active" onclick="goToSlide(0)"></button>
+                    <button class="carousel-dot" onclick="goToSlide(1)"></button>
+                    <button class="carousel-dot" onclick="goToSlide(2)"></button>
+                    <button class="carousel-dot" onclick="goToSlide(3)"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- COMPANY SECTION -->
+    <section class="company-info white-bg">
+        <div class="main-container">
+            <div id="about-agl" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">📖 About AGL</h3>
+                <p class="gold-text company-block-text">
+                    Anuprerona Global Limited (AGL) is a purpose-driven organization built on ethical, Islamic
+                    business principles. We work at the intersection of enterprise and community upliftment,
+                    running entrepreneur programs, skill academies, and an online marketplace so that
+                    students, workers, housewives, professionals, and expatriates can all build sustainable
+                    livelihoods under one trusted brand.
+                </p>
+                <div class="doc-block maroon-bg border-gold">
+                    <h4 class="gold-text doc-title">📄 Official "About AGL" Document</h4>
+                    <p class="gold-text doc-status" id="status-about">Checking for an uploaded document…</p>
+                    <div class="doc-actions">
+                        <a href="documents/about-agl.pdf" download class="doc-btn download-btn gold-text border-gold" id="download-about">⬇️ Download PDF</a>
+                        <label class="doc-btn upload-btn gold-text border-gold">
+                            ⬆️ Upload / Replace (Admin)
+                            <input type="file" accept="application/pdf" class="doc-upload-input" data-doc="about" hidden>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="vision-mission" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">🌟 Vision, Mission & Philosophy</h3>
+                <p class="gold-text company-block-text">
+                    🌐 <strong>Vision:</strong> One Brand. One Name. One Network.<br>
+                    🚀 <strong>Mission:</strong> Empowering Youth Through Work.<br>
+                    ☪️ <strong>Philosophy:</strong> Every AGL activity is guided by ethical, Islamic business
+                    values — fairness, transparency, and shared prosperity for every entrepreneur we support.
+                </p>
+                <div class="doc-block maroon-bg border-gold">
+                    <h4 class="gold-text doc-title">📄 Official Vision, Mission & Philosophy Document</h4>
+                    <p class="gold-text doc-status" id="status-vision">Checking for an uploaded document…</p>
+                    <div class="doc-actions">
+                        <a href="documents/vision-mission-philosophy.pdf" download class="doc-btn download-btn gold-text border-gold" id="download-vision">⬇️ Download PDF</a>
+                        <label class="doc-btn upload-btn gold-text border-gold">
+                            ⬆️ Upload / Replace (Admin)
+                            <input type="file" accept="application/pdf" class="doc-upload-input" data-doc="vision" hidden>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="documentation-transparency" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">📂 Documentation & Transparency</h3>
+                <p class="gold-text company-block-text">
+                    We believe every partner, entrepreneur, and well-wisher has the right to verify who we
+                    are on paper. This section holds AGL's core registration and compliance documents so
+                    anyone can confirm our legitimacy before joining a program or making a payment.
+                </p>
+                <div class="doc-block maroon-bg border-gold">
+                    <h4 class="gold-text doc-title">📄 Official Documentation & Transparency Pack</h4>
+                    <p class="gold-text doc-status" id="status-documentation">Checking for an uploaded document…</p>
+                    <div class="doc-actions">
+                        <a href="documents/documentation-transparency.pdf" download class="doc-btn download-btn gold-text border-gold" id="download-documentation">⬇️ Download PDF</a>
+                        <label class="doc-btn upload-btn gold-text border-gold">
+                            ⬆️ Upload / Replace (Admin)
+                            <input type="file" accept="application/pdf" class="doc-upload-input" data-doc="documentation" hidden>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="constitution" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">📜 Constitution of AGL</h3>
+                <p class="gold-text company-block-text">
+                    The AGL Constitution is our founding document — it defines our governance structure,
+                    membership rules, and the ethical code every AGL program must follow. Download it below
+                    to review the full text at any time.
+                </p>
+                <div class="doc-block maroon-bg border-gold">
+                    <h4 class="gold-text doc-title">📄 Official Constitution Document</h4>
+                    <p class="gold-text doc-status" id="status-constitution">Checking for an uploaded document…</p>
+                    <div class="doc-actions">
+                        <a href="documents/constitution-of-agl.pdf" download class="doc-btn download-btn gold-text border-gold" id="download-constitution">⬇️ Download PDF</a>
+                        <label class="doc-btn upload-btn gold-text border-gold">
+                            ⬆️ Upload / Replace (Admin)
+                            <input type="file" accept="application/pdf" class="doc-upload-input" data-doc="constitution" hidden>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="administration-governance" class="company-block forest-green-border">
+                <h3 class="company-block-title gold-text">🏛️ Administration & Governance</h3>
+
+                <h4 class="gold-text board-section-title">👑 Supreme Board of Directors (SBD)</h4>
+
+                <div class="person-card" data-person="masbah-uddin">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/masbah-uddin.jpg" alt="Masbah Uddain" id="photo-masbah-uddin" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>👨‍💼 Masbah Uddain</strong> — Chairman</p>
+                        <p class="gold-text photo-status" id="status-masbah-uddin">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/masbah-uddin.jpg" download class="person-btn person-download-btn" id="download-masbah-uddin">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="masbah-uddin" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="shakhawat-hossain">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/shakhawat-hossain.jpg" alt="G.M Shakhawat Hossain" id="photo-shakhawat-hossain" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>👔 G.M Shakhawat Hossain</strong> — Managing Director</p>
+                        <p class="gold-text photo-status" id="status-shakhawat-hossain">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/shakhawat-hossain.jpg" download class="person-btn person-download-btn" id="download-shakhawat-hossain">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="shakhawat-hossain" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="badsha-solyman">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/badsha-solyman.jpg" alt="Badsha Solyman" id="photo-badsha-solyman" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>💼 Badsha Solyman</strong> — Deputy Managing Director</p>
+                        <p class="gold-text photo-status" id="status-badsha-solyman">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/badsha-solyman.jpg" download class="person-btn person-download-btn" id="download-badsha-solyman">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="badsha-solyman" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="gold-text board-section-title">🏛️ Central Board of Directors (CBD)</h4>
+
+                <div class="person-card" data-person="masbah-uddin-cbd">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/masbah-uddin-cbd.jpg" alt="Masbah Uddain" id="photo-masbah-uddin-cbd" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>🎓 Masbah Uddain</strong> — Chairman of CBD</p>
+                        <p class="gold-text photo-status" id="status-masbah-uddin-cbd">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/masbah-uddin-cbd.jpg" download class="person-btn person-download-btn" id="download-masbah-uddin-cbd">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="masbah-uddin-cbd" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="shakhawat-hossain-cbd">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/shakhawat-hossain-cbd.jpg" alt="G.M Shakhawat Hossain" id="photo-shakhawat-hossain-cbd" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>👔 G.M Shakhawat Hossain</strong> — Director of CBD</p>
+                        <p class="gold-text photo-status" id="status-shakhawat-hossain-cbd">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/shakhawat-hossain-cbd.jpg" download class="person-btn person-download-btn" id="download-shakhawat-hossain-cbd">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="shakhawat-hossain-cbd" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="badsha-solyman-cbd">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/badsha-solyman-cbd.jpg" alt="Badsha Solyman" id="photo-badsha-solyman-cbd" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>💼 Badsha Solyman</strong> — Deputy Director of CBD</p>
+                        <p class="gold-text photo-status" id="status-badsha-solyman-cbd">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/badsha-solyman-cbd.jpg" download class="person-btn person-download-btn" id="download-badsha-solyman-cbd">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="badsha-solyman-cbd" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="hafiz-alamgir">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/hafiz-alamgir.jpg" alt="Hafiz Alamgir Hossain" id="photo-hafiz-alamgir" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>👥 Hafiz Alamgir Hossain (DPM)</strong> — Director of Public Management</p>
+                        <p class="gold-text photo-status" id="status-hafiz-alamgir">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/hafiz-alamgir.jpg" download class="person-btn person-download-btn" id="download-hafiz-alamgir">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="hafiz-alamgir" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="hafiz-abdur-rahim">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/hafiz-abdur-rahim.jpg" alt="Hafiz Abdur Rahim" id="photo-hafiz-abdur-rahim" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>📢 Hafiz Abdur Rahim (DPC)</strong> — Director of Project Communication</p>
+                        <p class="gold-text photo-status" id="status-hafiz-abdur-rahim">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/hafiz-abdur-rahim.jpg" download class="person-btn person-download-btn" id="download-hafiz-abdur-rahim">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="hafiz-abdur-rahim" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="hafiz-shoaibur">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/hafiz-shoaibur.jpg" alt="Hafiz Shoaibur Rahman" id="photo-hafiz-shoaibur" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>🧵 Hafiz Shoaibur Rahman (DAR)</strong> — Director of Apparel Research</p>
+                        <p class="gold-text photo-status" id="status-hafiz-shoaibur">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/hafiz-shoaibur.jpg" download class="person-btn person-download-btn" id="download-hafiz-shoaibur">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="hafiz-shoaibur" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="md-abdul-ali">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/md-abdul-ali.jpg" alt="Md. Abdul Ali" id="photo-md-abdul-ali" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>🌍 Md. Abdul Ali (DIO)</strong> — Director of International Operations</p>
+                        <p class="gold-text photo-status" id="status-md-abdul-ali">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/md-abdul-ali.jpg" download class="person-btn person-download-btn" id="download-md-abdul-ali">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="md-abdul-ali" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="dhrubo-mitro">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/dhrubo-mitro.jpg" alt="Dhrubo Mitro" id="photo-dhrubo-mitro" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>🤝 Dhrubo Mitro (DSR)</strong> — Director of Social Responsibilities</p>
+                        <p class="gold-text photo-status" id="status-dhrubo-mitro">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/dhrubo-mitro.jpg" download class="person-btn person-download-btn" id="download-dhrubo-mitro">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="dhrubo-mitro" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="md-imtyz-sagor">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/md-imtyz-sagor.jpg" alt="Md. Imtyz Mahmud Sagor" id="photo-md-imtyz-sagor" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>🏗️ Md. Imtyz Mahmud Sagor (DST)</strong> — Director of Structural Transformation</p>
+                        <p class="gold-text photo-status" id="status-md-imtyz-sagor">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/md-imtyz-sagor.jpg" download class="person-btn person-download-btn" id="download-md-imtyz-sagor">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="md-imtyz-sagor" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="mothmain-shuvo">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/mothmain-shuvo.jpg" alt="Mothmain Shuvo" id="photo-mothmain-shuvo" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>💻 Mothmain Shuvo (DIT)</strong> — Director of Information & Technology</p>
+                        <p class="gold-text photo-status" id="status-mothmain-shuvo">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/mothmain-shuvo.jpg" download class="person-btn person-download-btn" id="download-mothmain-shuvo">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="mothmain-shuvo" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="md-mubarak">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/md-mubarak.jpg" alt="Md. Mubarak Hossain" id="photo-md-mubarak" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>🏥 Md. Mubarak Hossain (DHS)</strong> — Director of Healthcare Services</p>
+                        <p class="gold-text photo-status" id="status-md-mubarak">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/md-mubarak.jpg" download class="person-btn person-download-btn" id="download-md-mubarak">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="md-mubarak" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="md-nurnobi">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/md-nurnobi.jpg" alt="Md. Nurnobi Hossen" id="photo-md-nurnobi" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>🍎 Md. Nurnobi Hossen (DFC)</strong> — Director of Food Control</p>
+                        <p class="gold-text photo-status" id="status-md-nurnobi">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/md-nurnobi.jpg" download class="person-btn person-download-btn" id="download-md-nurnobi">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="md-nurnobi" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="md-obaidul">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/md-obaidul.jpg" alt="Md. Obaidul Hoque" id="photo-md-obaidul" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>📈 Md. Obaidul Hoque (DSP)</strong> — Director of Strategy Planning</p>
+                        <p class="gold-text photo-status" id="status-md-obaidul">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/md-obaidul.jpg" download class="person-btn person-download-btn" id="download-md-obaidul">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="md-obaidul" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="piklu-chokro">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/piklu-chokro.jpg" alt="Piklu Chokro Varty" id="photo-piklu-chokro" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>🤝 Piklu Chokro Varty (DBR)</strong> — Director of Business Relations</p>
+                        <p class="gold-text photo-status" id="status-piklu-chokro">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/piklu-chokro.jpg" download class="person-btn person-download-btn" id="download-piklu-chokro">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="piklu-chokro" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="md-saiful">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/md-saiful.jpg" alt="Md. Saiful Islam" id="photo-md-saiful" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>⚖️ Md. Saiful Islam (DLC)</strong> — Director of Legal Corporate</p>
+                        <p class="gold-text photo-status" id="status-md-saiful">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/md-saiful.jpg" download class="person-btn person-download-btn" id="download-md-saiful">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="md-saiful" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="sazzad-hossain">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/sazzad-hossain.jpg" alt="Sazzad Hossain" id="photo-sazzad-hossain" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>👥 Sazzad Hossain (DHR)</strong> — Director of Human Resources</p>
+                        <p class="gold-text photo-status" id="status-sazzad-hossain">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/sazzad-hossain.jpg" download class="person-btn person-download-btn" id="download-sazzad-hossain">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="sazzad-hossain" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="md-shamim">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/md-shamim.jpg" alt="Md. Shamim Hossain" id="photo-md-shamim" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>📚 Md. Shamim Hossain (DLI)</strong> — Director of Learning Implementation</p>
+                        <p class="gold-text photo-status" id="status-md-shamim">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/md-shamim.jpg" download class="person-btn person-download-btn" id="download-md-shamim">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="md-shamim" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="md-yousuf-nahid">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/md-yousuf-nahid.jpg" alt="Md. Yousuf Nahid" id="photo-md-yousuf-nahid" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>🌙 Md. Yousuf Nahid (DIB)</strong> — Director of Islamic Business</p>
+                        <p class="gold-text photo-status" id="status-md-yousuf-nahid">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/md-yousuf-nahid.jpg" download class="person-btn person-download-btn" id="download-md-yousuf-nahid">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="md-yousuf-nahid" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="person-card" data-person="md-labu-islam">
+                    <div class="person-photo-frame">
+                        <img src="images/photos/md-labu-islam.jpg" alt="Md. Labu Islam" id="photo-md-labu-islam" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'photo-placeholder\'>👤</span>';">
+                    </div>
+                    <div class="person-info">
+                        <p class="gold-text"><strong>🧪 Md. Labu Islam (DCR)</strong> — Director of Chemical Research</p>
+                        <p class="gold-text photo-status" id="status-md-labu-islam">No photo uploaded yet.</p>
+                        <div class="person-actions">
+                            <a href="images/photos/md-labu-islam.jpg" download class="person-btn person-download-btn" id="download-md-labu-islam">⬇️ Download Photo</a>
+                            <label class="person-btn person-upload-btn">
+                                ⬆️ Upload Photo (Admin)
+                                <input type="file" accept="image/*" class="person-upload-input" data-person="md-labu-islam" hidden>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="financial-transparency" class="company-block-simple border-gold">
+                <h4 class="gold-text">📊 Financial Transparency</h4>
+                <p class="gold-text">A summary of how funds raised through AGL programs and the online shop are used and reported.</p>
+            </div>
+            <div id="agl-journey" class="timeline-section">
+            <div class="main-container">
+                <h2 class="gold-text">🛣️ AGL Journey</h2>
+                <p style="color:var(--text-dark);">The milestones behind AGL — from our founding idea to the network running today.</p>
+                <div class="timeline">
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content forest-green-border">
+                            <span class="timeline-year">2020</span>
+                            <h4 class="gold-text timeline-title">The Vision Born</h4>
+                            <p class="gold-text timeline-desc">Founders Masbah Uddain and G.M Shakhawat Hossain envisioned a single brand that could empower every segment of Bangladeshi society through ethical entrepreneurship.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content forest-green-border">
+                            <span class="timeline-year">2021</span>
+                            <h4 class="gold-text timeline-title">Company Registration</h4>
+                            <p class="gold-text timeline-desc">Anuprerona Global Limited was officially registered, establishing the legal foundation for ribba-free business operations across Bangladesh.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content forest-green-border">
+                            <span class="timeline-year">2022</span>
+                            <h4 class="gold-text timeline-title">First AEP Launch</h4>
+                            <p class="gold-text timeline-desc">Launched the first three AEP tracks — SEP, WEP, and HEP — with 200 founding members from Dhaka and Chattogram divisions.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content forest-green-border">
+                            <span class="timeline-year">2023</span>
+                            <h4 class="gold-text timeline-title">ASA Academy Opens</h4>
+                            <p class="gold-text timeline-desc">Anuprerona Skill Academy began offering digital skills, vocational training, and language courses to prepare entrepreneurs for the market.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content forest-green-border">
+                            <span class="timeline-year">2024</span>
+                            <h4 class="gold-text timeline-title">AGL Online Shop</h4>
+                            <p class="gold-text timeline-desc">The marketplace went live, connecting AGL entrepreneurs directly with customers across all five core sectors: Food, Clothing, Shelter, Healthcare, and Education.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content forest-green-border">
+                            <span class="timeline-year">2025</span>
+                            <h4 class="gold-text timeline-title">National Expansion</h4>
+                            <p class="gold-text timeline-desc">AGL expanded to 64 districts, launched all seven AEP programs, and crossed 5,000 active entrepreneurs in the ecosystem.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content forest-green-border">
+                            <span class="timeline-year">2026</span>
+                            <h4 class="gold-text timeline-title">Digital Ecosystem Launch</h4>
+                            <p class="gold-text timeline-desc">Launched the complete AGL Digital Ecosystem — unifying AEP, ASA, Shop, and governance under one digital platform for seamless entrepreneur experience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <div id="leadership-team" class="company-block-simple border-gold">
+                <h4 class="gold-text">👥 Leadership Team</h4>
+                <p class="gold-text">Meet the people guiding AGL's mission — founders, program directors, and advisors.</p>
+            </div>
+            <div id="organizational-structure" class="company-block-simple border-gold">
+                <h4 class="gold-text">🏢 Organizational Structure</h4>
+                <p class="gold-text">How AGL's departments, programs (AEP, ASA, Shop), and offices connect and report to each other.</p>
+            </div>
+            <div id="partners-affiliations" class="company-block-simple border-gold">
+                <h4 class="gold-text">🤝 Partners & Affiliations</h4>
+                <p class="gold-text">Organizations, institutions, and networks AGL works with to deliver its entrepreneur and education programs.</p>
+            </div>
+            <div id="awards-recognition" class="company-block-simple border-gold">
+                <h4 class="gold-text">🏆 Awards & Recognition</h4>
+                <p class="gold-text">Recognition AGL and its entrepreneurs have received for community and business impact.</p>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- STATS COUNTER TEMPLATE -->
+    <section class="stats-section border-top-gold border-bottom-gold">
+        <div class="main-container">
+            <div class="stats-grid">
+                <div class="stat-card reveal">
+                    <div class="stat-icon">🎓</div>
+                    <div class="stat-number" data-target="5000">0</div>
+                    <div class="stat-label">Active Entrepreneurs</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-icon">🏢</div>
+                    <div class="stat-number" data-target="64">0</div>
+                    <div class="stat-label">Districts Covered</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-icon">💼</div>
+                    <div class="stat-number" data-target="7">0</div>
+                    <div class="stat-label">AEP Programs</div>
+                </div>
+                <div class="stat-card reveal">
+                    <div class="stat-icon">🛒</div>
+                    <div class="stat-number" data-target="1200">0</div>
+                    <div class="stat-label">Shop Products</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- WEB SOLUTION SECTION -->
+    <section id="web-solution" class="company-info white-bg">
+        <div class="main-container">
+            <h2 class="gold-text aep-heading">🌐 Web Solution</h2>
+            <p class="gold-text aep-intro">Complete web infrastructure services for your business — from domain registration to secure hosting and professional email solutions.</p>
+
+            <!-- DOMAIN SERVICES -->
+            <div id="domain-services" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">🌐 Domain Registration</h3>
+                <p class="gold-text company-block-text">
+                    Secure your brand identity online with AGL's domain registration services. We offer competitive pricing on all popular TLDs including .com, .net, .org, .bd, and more. Every domain comes with free DNS management, domain forwarding, and privacy protection options.
+                </p>
+                <div class="shop-grid" style="margin-top:20px;">
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <h4 class="gold-text shop-block-title">.com Domain</h4>
+                        <p class="gold-text" style="font-size:1.5rem; font-weight:800; margin:10px 0;">৳1,200<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">World's most popular TLD. Perfect for any business.</p>
+                    </div>
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <h4 class="gold-text shop-block-title">.net Domain</h4>
+                        <p class="gold-text" style="font-size:1.5rem; font-weight:800; margin:10px 0;">৳1,100<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">Ideal for tech companies and network services.</p>
+                    </div>
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <h4 class="gold-text shop-block-title">.org Domain</h4>
+                        <p class="gold-text" style="font-size:1.5rem; font-weight:800; margin:10px 0;">৳1,300<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">Best for non-profits, NGOs, and community orgs.</p>
+                    </div>
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <h4 class="gold-text shop-block-title">.bd Domain</h4>
+                        <p class="gold-text" style="font-size:1.5rem; font-weight:800; margin:10px 0;">৳2,500<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">Bangladesh country code. Build local trust.</p>
+                    </div>
+                </div>
+                <div class="doc-actions" style="margin-top:20px; justify-content:center;">
+                    <a href="#contact-agl" class="doc-btn download-btn gold-text border-gold" onclick="document.getElementById('cf-subject').value='general'; document.getElementById('contact-agl').scrollIntoView({behavior:'smooth'}); return false;">📩 Order Domain Now</a>
+                </div>
+            </div>
+
+            <!-- HOSTING SERVICES -->
+            <div id="hosting-services" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">🖥️ Web Hosting</h3>
+                <p class="gold-text company-block-text">
+                    Reliable, fast, and secure web hosting powered by SSD storage and 99.9% uptime guarantee. Whether you run a small blog or a high-traffic e-commerce store, AGL has a hosting plan that fits your needs. All plans include cPanel, free SSL, daily backups, and 24/7 support.
+                </p>
+                <div class="shop-grid" style="margin-top:20px;">
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <span class="agl-badge badge-green" style="margin-bottom:10px;">Starter</span>
+                        <h4 class="gold-text shop-block-title">Basic Hosting</h4>
+                        <p class="gold-text" style="font-size:1.8rem; font-weight:800; margin:10px 0;">৳1,500<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">5 GB SSD Storage<br>10 GB Bandwidth<br>1 Website<br>Free SSL<br>cPanel Access</p>
+                    </div>
+                    <div class="shop-block forest-green-border" style="text-align:center; border-color:var(--gold);">
+                        <span class="agl-badge badge-gold" style="margin-bottom:10px;">Popular</span>
+                        <h4 class="gold-text shop-block-title">Business Hosting</h4>
+                        <p class="gold-text" style="font-size:1.8rem; font-weight:800; margin:10px 0;">৳3,500<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">25 GB SSD Storage<br>Unlimited Bandwidth<br>5 Websites<br>Free SSL<br>cPanel + Softaculous<br>Daily Backup</p>
+                    </div>
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <span class="agl-badge badge-maroon" style="margin-bottom:10px;">Premium</span>
+                        <h4 class="gold-text shop-block-title">Enterprise Hosting</h4>
+                        <p class="gold-text" style="font-size:1.8rem; font-weight:800; margin:10px 0;">৳7,500<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">100 GB SSD Storage<br>Unlimited Bandwidth<br>Unlimited Websites<br>Free SSL + Wildcard<br>cPanel + WHM<br>Priority Support</p>
+                    </div>
+                </div>
+                <div class="doc-actions" style="margin-top:20px; justify-content:center;">
+                    <a href="#contact-agl" class="doc-btn download-btn gold-text border-gold" onclick="document.getElementById('cf-subject').value='general'; document.getElementById('contact-agl').scrollIntoView({behavior:'smooth'}); return false;">📩 Get Hosting Plan</a>
+                </div>
+            </div>
+
+            <!-- PANEL SERVICES -->
+            <div id="panel-services" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">⚙️ Control Panel</h3>
+                <p class="gold-text company-block-text">
+                    Manage your entire web presence from a single, intuitive dashboard. AGL provides industry-standard cPanel/WHM access with every hosting plan, giving you full control over files, databases, emails, DNS, and security settings. No technical expertise required — everything is point-and-click.
+                </p>
+                <div class="shop-grid" style="margin-top:20px;">
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <div style="font-size:2.5rem; margin-bottom:10px;">📁</div>
+                        <h4 class="gold-text shop-block-title">File Manager</h4>
+                        <p class="gold-text shop-block-text">Upload, edit, and manage website files directly through your browser. No FTP client needed.</p>
+                    </div>
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <div style="font-size:2.5rem; margin-bottom:10px;">🗄️</div>
+                        <h4 class="gold-text shop-block-title">Database Manager</h4>
+                        <p class="gold-text shop-block-text">Create and manage MySQL databases with phpMyAdmin. One-click database creation and user management.</p>
+                    </div>
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <div style="font-size:2.5rem; margin-bottom:10px;">📧</div>
+                        <h4 class="gold-text shop-block-title">Email Manager</h4>
+                        <p class="gold-text shop-block-text">Create unlimited email accounts, set up forwarders, autoresponders, and webmail access.</p>
+                    </div>
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <div style="font-size:2.5rem; margin-bottom:10px;">🔧</div>
+                        <h4 class="gold-text shop-block-title">DNS & Zone Editor</h4>
+                        <p class="gold-text shop-block-text">Full DNS control — A, CNAME, MX, TXT records. Manage your domain's zone files with ease.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SSL SERVICES -->
+            <div id="ssl-services" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">🔒 SSL Certificate</h3>
+                <p class="gold-text company-block-text">
+                    Protect your website and customer data with trusted SSL certificates. AGL offers everything from free Let's Encrypt SSL to premium Extended Validation (EV) certificates. An SSL-secured site boosts customer trust, improves SEO rankings, and ensures encrypted data transmission.
+                </p>
+                <div class="shop-grid" style="margin-top:20px;">
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <h4 class="gold-text shop-block-title">Free Let's Encrypt</h4>
+                        <p class="gold-text" style="font-size:1.5rem; font-weight:800; margin:10px 0;">FREE</p>
+                        <p class="gold-text shop-block-text">Domain Validation<br>Auto-Renewal<br>HTTPS Enabled<br>Basic Encryption</p>
+                    </div>
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <h4 class="gold-text shop-block-title">Premium SSL</h4>
+                        <p class="gold-text" style="font-size:1.5rem; font-weight:800; margin:10px 0;">৳2,000<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">Organization Validation<br>$10,000 Warranty<br>Site Seal<br>Strong Encryption</p>
+                    </div>
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <h4 class="gold-text shop-block-title">Wildcard SSL</h4>
+                        <p class="gold-text" style="font-size:1.5rem; font-weight:800; margin:10px 0;">৳5,500<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">Covers *.yourdomain.com<br>Unlimited Subdomains<br>Organization Validation<br>$10,000 Warranty</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMAIL SERVICES -->
+            <div id="email-services" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">📧 Business Email</h3>
+                <p class="gold-text company-block-text">
+                    Professional email addresses using your own domain (e.g., yourname@yourcompany.com). Build credibility with every message you send. AGL Business Email includes webmail access, IMAP/POP3 support, spam filtering, and generous storage quotas.
+                </p>
+                <div class="shop-grid" style="margin-top:20px;">
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <h4 class="gold-text shop-block-title">Basic Email</h4>
+                        <p class="gold-text" style="font-size:1.5rem; font-weight:800; margin:10px 0;">৳500<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">5 Email Accounts<br>5 GB per Account<br>Webmail Access<br>Anti-Spam Filter</p>
+                    </div>
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <h4 class="gold-text shop-block-title">Business Email</h4>
+                        <p class="gold-text" style="font-size:1.5rem; font-weight:800; margin:10px 0;">৳1,200<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">25 Email Accounts<br>10 GB per Account<br>Webmail + Mobile Sync<br>Anti-Spam + Anti-Virus</p>
+                    </div>
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <h4 class="gold-text shop-block-title">Enterprise Email</h4>
+                        <p class="gold-text" style="font-size:1.5rem; font-weight:800; margin:10px 0;">৳3,000<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">Unlimited Accounts<br>25 GB per Account<br>Full Mobile Sync<br>Advanced Security</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEBSITE BUILDER -->
+            <div id="website-builder" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">🛠️ Website Builder</h3>
+                <p class="gold-text company-block-text">
+                    No coding? No problem. AGL's drag-and-drop Website Builder lets you create stunning, responsive websites in minutes. Choose from 100+ professionally designed templates, customize colors and fonts, add your content, and publish — all without touching a single line of code.
+                </p>
+                <div class="shop-grid" style="margin-top:20px;">
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <h4 class="gold-text shop-block-title">Starter Site</h4>
+                        <p class="gold-text" style="font-size:1.5rem; font-weight:800; margin:10px 0;">৳2,000<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">5 Pages<br>20+ Templates<br>Mobile Responsive<br>Basic SEO Tools</p>
+                    </div>
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <h4 class="gold-text shop-block-title">Business Site</h4>
+                        <p class="gold-text" style="font-size:1.5rem; font-weight:800; margin:10px 0;">৳4,500<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">Unlimited Pages<br>100+ Templates<br>E-Commerce Ready<br>Advanced SEO + Analytics</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEB SECURITY -->
+            <div id="web-security" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">🛡️ Web Security</h3>
+                <p class="gold-text company-block-text">
+                    Keep your website safe from malware, DDoS attacks, and data breaches. AGL's Web Security suite includes real-time malware scanning, firewall protection, automated backups, and DDoS mitigation. Sleep easy knowing your digital assets are protected 24/7.
+                </p>
+                <div class="shop-grid" style="margin-top:20px;">
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <h4 class="gold-text shop-block-title">SiteLock Basic</h4>
+                        <p class="gold-text" style="font-size:1.5rem; font-weight:800; margin:10px 0;">৳1,800<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">Daily Malware Scan<br>Blacklist Monitoring<br>Basic Firewall<br>Email Alerts</p>
+                    </div>
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <h4 class="gold-text shop-block-title">SiteLock Premium</h4>
+                        <p class="gold-text" style="font-size:1.5rem; font-weight:800; margin:10px 0;">৳4,000<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">Real-Time Scanning<br>Auto Malware Removal<br>Advanced Firewall<br>DDoS Protection</p>
+                    </div>
+                    <div class="shop-block forest-green-border" style="text-align:center;">
+                        <h4 class="gold-text shop-block-title">Complete Security Pack</h4>
+                        <p class="gold-text" style="font-size:1.5rem; font-weight:800; margin:10px 0;">৳6,500<span style="font-size:0.9rem; font-weight:400;">/year</span></p>
+                        <p class="gold-text shop-block-text">Everything in Premium<br>Weekly Backups<br>Priority Support<br>Security Audit Report</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEB SOLUTION CTA -->
+            <div class="company-block-simple border-gold" style="text-align:center; margin-top:30px;">
+                <h4 class="gold-text" style="font-size:1.3rem; margin-bottom:10px;">🚀 Ready to Go Online?</h4>
+                <p class="gold-text" style="margin-bottom:15px;">Contact our Web Solution team today and get your business online within 24 hours.</p>
+                <div class="doc-actions" style="justify-content:center;">
+                    <a href="https://wa.me/8801901372303" target="_blank" class="doc-btn download-btn gold-text border-gold">💬 WhatsApp Support</a>
+                    <a href="#contact-agl" class="doc-btn upload-btn gold-text border-gold" onclick="document.getElementById('cf-subject').value='general'; document.getElementById('contact-agl').scrollIntoView({behavior:'smooth'}); return false;">📩 Send Inquiry</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ASA SECTION -->
+    <section id="asa-academy" class="company-info white-bg">
+        <div class="main-container">
+            <h2 class="gold-text aep-heading">🎓 Anuprerona Skill Academy (ASA)</h2>
+            <p class="gold-text aep-intro">Practical, job-ready and business-ready skill training across five tracks:</p>
+
+            <div id="asa-digital-skills" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">💻 Digital Skills Courses</h3>
+                <p class="gold-text company-block-text">
+                    Graphic design, video editing, social media marketing, e-commerce management, and other
+                    in-demand digital skills — built for freelancing or in-house digital roles.
+                </p>
+            </div>
+            <div id="asa-skill-based" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">🛠️ Skill-Based Professional Courses</h3>
+                <p class="gold-text company-block-text">
+                    Hands-on vocational and professional training — tailoring, electrical work, plumbing,
+                    culinary arts, and other trade skills that lead directly to employment or self-employment.
+                </p>
+            </div>
+            <div id="asa-robotics" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">🤖 Robotics & Technology Courses</h3>
+                <p class="gold-text company-block-text">
+                    Introductory and advanced robotics, IoT, and applied technology courses for students and
+                    young professionals who want to build with hardware and code.
+                </p>
+            </div>
+            <div id="asa-language" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">🌐 Language Courses</h3>
+                <p class="gold-text company-block-text">
+                    English, Arabic, and other language courses designed to open up job, study abroad, and
+                    expatriate opportunities for AGL learners.
+                </p>
+            </div>
+            <div id="asa-entrepreneur-excellence" class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">🚀 Entrepreneur Made Excellence</h3>
+                <p class="gold-text company-block-text">
+                    A capstone track combining business planning, ethical Islamic finance basics, and
+                    mentorship — helping ASA graduates transition into one of the seven AEP programs.
+                </p>
+                <div class="doc-actions" style="margin-top:15px;">
+                    <a href="#aep-register" class="doc-btn download-btn gold-text border-gold">🚀 Continue to AEP Registration ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOP SECTION -->
+    <section id="agl-shop" class="company-info white-bg">
+        <div class="main-container">
+            <h2 class="gold-text aep-heading">🛒 AGL Online Shop</h2>
+            <p class="gold-text aep-intro">One marketplace, five essential categories — everything AGL entrepreneurs produce and sell, in one place:</p>
+            <div class="shop-grid">
+                <div id="shop-food" class="shop-block forest-green-border">
+                    <h3 class="gold-text shop-block-title">🍔 Anuprerona Food</h3>
+                    <p class="gold-text shop-block-text">Halal, home-style and packaged food items prepared and sold by AGL entrepreneurs — from daily meals to festive catering orders.</p>
+                    <div class="doc-actions">
+                        <a href="#" class="doc-btn download-btn gold-text border-gold" onclick="alert('Anuprerona Food shop — coming soon!'); return false;">🛍️ Browse Food ↗</a>
+                    </div>
+                </div>
+                <div id="shop-clothing" class="shop-block forest-green-border">
+                    <h3 class="gold-text shop-block-title">👔 Anuprerona Clothing</h3>
+                    <p class="gold-text shop-block-text">Modest, quality-checked clothing and tailoring — men's, women's and children's wear made by AGL's own tailoring and fashion entrepreneurs.</p>
+                    <div class="doc-actions">
+                        <a href="#" class="doc-btn download-btn gold-text border-gold" onclick="alert('Anuprerona Clothing shop — coming soon!'); return false;">🛍️ Browse Clothing ↗</a>
+                    </div>
+                </div>
+                <div id="shop-shelter" class="shop-block forest-green-border">
+                    <h3 class="gold-text shop-block-title">🏢 Anuprerona Shelter</h3>
+                    <p class="gold-text shop-block-text">Housing, construction and home-essentials support — connecting families and entrepreneurs with affordable shelter solutions.</p>
+                    <div class="doc-actions">
+                        <a href="#" class="doc-btn download-btn gold-text border-gold" onclick="alert('Anuprerona Shelter shop — coming soon!'); return false;">🛍️ Browse Shelter ↗</a>
+                    </div>
+                </div>
+                <div id="shop-healthcare" class="shop-block forest-green-border">
+                    <h3 class="gold-text shop-block-title">❤️ Anuprerona Healthcare</h3>
+                    <p class="gold-text shop-block-text">Affordable healthcare products, basic medical support and wellness services made accessible through the AGL network.</p>
+                    <div class="doc-actions">
+                        <a href="#" class="doc-btn download-btn gold-text border-gold" onclick="alert('Anuprerona Healthcare shop — coming soon!'); return false;">🛍️ Browse Healthcare ↗</a>
+                    </div>
+                </div>
+                <div id="shop-education" class="shop-block forest-green-border">
+                    <h3 class="gold-text shop-block-title">🎯 Anuprerona Education</h3>
+                    <p class="gold-text shop-block-text">Books, courses and learning materials from AGL's education entrepreneurs — supporting students at every level.</p>
+                    <div class="doc-actions">
+                        <a href="#" class="doc-btn download-btn gold-text border-gold" onclick="alert('Anuprerona Education shop — coming soon!'); return false;">🛍️ Browse Education ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- GALLERY TEMPLATE -->
+    <section class="gallery-section">
+        <div class="main-container">
+            <h2 class="gold-text">📸 AGL in Action</h2>
+            <p style="color:var(--text-dark);">Glimpses from our programs, events, and community impact across Bangladesh.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox(this, 'AEP Orientation Program')">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&h=300&fit=crop" alt="AEP Orientation" loading="lazy">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this, 'Skill Training Workshop')">
+                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=400&h=300&fit=crop" alt="Skill Training" loading="lazy">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this, 'Entrepreneur Meetup Dhaka')">
+                    <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=400&h=300&fit=crop" alt="Meetup" loading="lazy">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this, 'ASA Graduation Ceremony')">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&h=300&fit=crop" alt="Graduation" loading="lazy">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this, 'Product Showcase Event')">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop" alt="Showcase" loading="lazy">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this, 'Community Iftar Gathering')">
+                    <img src="https://images.unsplash.com/photo-1560184897-ae75f418493e?w=400&h=300&fit=crop" alt="Community" loading="lazy">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- AEP REGISTRATION -->
+    <section id="aep-register" class="aep-section forest-green-bg border-top-gold border-bottom-gold">
+        <div class="main-container">
+            <h2 class="gold-text aep-heading">🎓 Anuprerona Entrepreneur Programs (AEP)</h2>
+            <p class="gold-text aep-intro">We empower every segment of society through specialized networking tracks:</p>
+            <ul class="aep-program-list">
+                <li id="aep-sep" class="gold-text">🎓 <strong>SEP:</strong> Student Entrepreneur Program</li>
+                <li id="aep-wep" class="gold-text">👷 <strong>WEP:</strong> Worker Entrepreneur Program</li>
+                <li id="aep-hep" class="gold-text">🏠 <strong>HEP:</strong> Housewife Entrepreneur Program</li>
+                <li id="aep-pep" class="gold-text">👨‍💼 <strong>PEP:</strong> Professional Entrepreneur Program</li>
+                <li id="aep-rep" class="gold-text">🤝 <strong>REP:</strong> Respectful Entrepreneur Program</li>
+                <li id="aep-eep" class="gold-text">✈️ <strong>EEP:</strong> Expatriate Entrepreneur Program</li>
+                <li id="aep-bep" class="gold-text">🏢 <strong>BEP:</strong> Business Entrepreneur Program</li>
+            </ul>
+            
+            <!-- AEP PROGRAM CARDS TEMPLATE -->
+            <div class="aep-cards-section">
+                <div class="main-container">
+                    <h3 class="gold-text" style="text-align:center; font-size:1.5rem; margin-bottom:10px;">🎯 Choose Your Path</h3>
+                    <p class="gold-text" style="text-align:center; margin-bottom:25px; opacity:0.9;">Seven specialized tracks designed for every stage of life.</p>
+                    <div class="aep-cards-grid">
+                        <div class="aep-card forest-green-border">
+                            <span class="aep-card-badge">Popular</span>
+                            <div class="aep-card-icon">🎓</div>
+                            <h4 class="gold-text aep-card-title">SEP</h4>
+                            <p class="gold-text aep-card-desc">Student Entrepreneur Program — For students who want to build while they learn.</p>
+                            <button class="aep-card-btn gold-text" onclick="selectAEP('SEP')">Select SEP</button>
+                        </div>
+                        <div class="aep-card forest-green-border">
+                            <div class="aep-card-icon">👷</div>
+                            <h4 class="gold-text aep-card-title">WEP</h4>
+                            <p class="gold-text aep-card-desc">Worker Entrepreneur Program — For laborers ready to become business owners.</p>
+                            <button class="aep-card-btn gold-text" onclick="selectAEP('WEP')">Select WEP</button>
+                        </div>
+                        <div class="aep-card forest-green-border">
+                            <span class="aep-card-badge">Growing</span>
+                            <div class="aep-card-icon">🏠</div>
+                            <h4 class="gold-text aep-card-title">HEP</h4>
+                            <p class="gold-text aep-card-desc">Housewife Entrepreneur Program — Turn home skills into income streams.</p>
+                            <button class="aep-card-btn gold-text" onclick="selectAEP('HEP')">Select HEP</button>
+                        </div>
+                        <div class="aep-card forest-green-border">
+                            <div class="aep-card-icon">💼</div>
+                            <h4 class="gold-text aep-card-title">PEP</h4>
+                            <p class="gold-text aep-card-desc">Professional Entrepreneur Program — For working professionals seeking side ventures.</p>
+                            <button class="aep-card-btn gold-text" onclick="selectAEP('PEP')">Select PEP</button>
+                        </div>
+                        <div class="aep-card forest-green-border">
+                            <div class="aep-card-icon">🌟</div>
+                            <h4 class="gold-text aep-card-title">REP</h4>
+                            <p class="gold-text aep-card-desc">Respectful Entrepreneur Program — For senior citizens and respected community members.</p>
+                            <button class="aep-card-btn gold-text" onclick="selectAEP('REP')">Select REP</button>
+                        </div>
+                        <div class="aep-card forest-green-border">
+                            <div class="aep-card-icon">✈️</div>
+                            <h4 class="gold-text aep-card-title">EEP</h4>
+                            <p class="gold-text aep-card-desc">Expatriate Entrepreneur Program — Connect your overseas income to Bangladesh.</p>
+                            <button class="aep-card-btn gold-text" onclick="selectAEP('EEP')">Select EEP</button>
+                        </div>
+                        <div class="aep-card forest-green-border">
+                            <span class="aep-card-badge">Premium</span>
+                            <div class="aep-card-icon">🏢</div>
+                            <h4 class="gold-text aep-card-title">BEP</h4>
+                            <p class="gold-text aep-card-desc">Business Entrepreneur Program — For established business owners scaling with AGL.</p>
+                            <button class="aep-card-btn gold-text" onclick="selectAEP('BEP')">Select BEP</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="aep-form-box maroon-bg border-gold">
+                <h3 class="gold-text">📝 AEP Registration</h3>
+                <div class="aep-field">
+                    <label class="gold-text" for="aep-program-select">Select your AEP</label>
+                    <select id="aep-program-select" class="aep-input border-gold gold-text">
+                        <option value="">-- Select Program --</option>
+                        <option value="SEP" data-link="https://forms.gle/iuxcKYTTksMnBXVdA">🎓 SEP: Student Entrepreneur Program</option>
+                        <option value="WEP" data-link="https://forms.gle/FJWeYHsULAP6g72x7">👷 WEP: Worker Entrepreneur Program</option>
+                        <option value="HEP" data-link="https://forms.gle/2ZCkVp8q6AGVDvbk7">🏠 HEP: Housewife Entrepreneur Program</option>
+                        <option value="PEP" data-link="https://forms.gle/wVeQVBbXzDJ8stxF8">👨‍💼 PEP: Professional Entrepreneur Program</option>
+                        <option value="REP" data-link="https://forms.gle/d28ULssHk5MtSoiU7">🤝 REP: Respectful Entrepreneur Program</option>
+                        <option value="EEP" data-link="https://forms.gle/oZEv4TUUgQnDFFw26">✈️ EEP: Expatriate Entrepreneur Program</option>
+                        <option value="BEP" data-link="https://forms.gle/P6yprrUbC8wq79jF6">🏢 BEP: Business Entrepreneur Program</option>
+                    </select>
+                </div>
+                <div id="aep-google-link-box" class="aep-google-link-box forest-green-bg border-gold" style="display:none;">
+                    <p class="gold-text" id="aep-google-link-text">🔗 Official Registration Form:</p>
+                    <a href="#" id="aep-google-link" target="_blank" rel="noopener" class="doc-btn download-btn gold-text border-gold">Open Official Google Form ↗</a>
+                </div>
+                <form id="aep-biodata-form" class="aep-biodata-form" style="display:none;">
+                    <p class="gold-text aep-form-note">Prefer to submit everything here on the site as well? Fill in the quick details below.</p>
+                    <div class="aep-field">
+                        <label class="gold-text" for="aep-name">Full Name</label>
+                        <input type="text" id="aep-name" class="aep-input border-gold gold-text" required>
+                    </div>
+                    <div class="aep-field">
+                        <label class="gold-text" for="aep-father">Father's Name</label>
+                        <input type="text" id="aep-father" class="aep-input border-gold gold-text" required>
+                    </div>
+                    <div class="aep-field">
+                        <label class="gold-text" for="aep-mother">Mother's Name</label>
+                        <input type="text" id="aep-mother" class="aep-input border-gold gold-text" required>
+                    </div>
+                    <div class="aep-field">
+                        <label class="gold-text" for="aep-doc-type">Identity Document Type</label>
+                        <select id="aep-doc-type" class="aep-input border-gold gold-text" required>
+                            <option value="">-- Select Document --</option>
+                            <option value="NID">NID</option>
+                            <option value="BID">BID</option>
+                            <option value="SID">SID</option>
+                            <option value="Driving License">Driving License</option>
+                            <option value="Passport">Passport</option>
+                        </select>
+                    </div>
+                    <div class="aep-field">
+                        <label class="gold-text" for="aep-doc-number">Document Number</label>
+                        <input type="text" id="aep-doc-number" class="aep-input border-gold gold-text" required>
+                    </div>
+                    <div class="aep-field">
+                        <label class="gold-text" for="aep-doc-image">Upload Document Photo (optional)</label>
+                        <input type="file" id="aep-doc-image" accept="image/*" class="aep-input border-gold gold-text">
+                    </div>
+                    <div class="aep-payment-box forest-green-bg border-gold">
+                        <p class="gold-text"><strong>💳 Registration Fee: ৳1000</strong></p>
+                        <p class="gold-text">Send via bKash / Nagad / Rocket / Upay to: <strong>+8801901-372300</strong></p>
+                        <div class="aep-field">
+                            <label class="gold-text" for="aep-txn-id">Transaction ID</label>
+                            <input type="text" id="aep-txn-id" class="aep-input border-gold gold-text" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="cta-btn maroon-bg gold-text border-gold aep-submit-btn">Submit Registration</button>
+                </form>
+                <div id="aep-confirmation" class="aep-confirmation forest-green-bg border-gold" style="display:none;"></div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- FAQ ACCORDION TEMPLATE -->
+    <section class="faq-section">
+        <div class="main-container">
+            <h2 class="gold-text">❓ Frequently Asked Questions</h2>
+            <p>Common questions about AGL programs, registration, and membership.</p>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question gold-text">What is the AEP registration fee and what does it cover? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>The AEP registration fee is ৳1000. This covers your official membership ID, access to training materials, entry into the AGL entrepreneur network, and eligibility to sell through the AGL Online Shop.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question gold-text">Can I join multiple AEP programs at once? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Yes, you can enroll in multiple programs if you meet the eligibility criteria for each. However, we recommend starting with one program to focus your efforts before expanding.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question gold-text">Is AGL's business model truly ribba-free? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Yes. AGL operates on ethical Islamic business principles. We do not charge interest (ribba) on any internal transactions, loans, or profit-sharing arrangements. All financial dealings are transparent and Shariah-compliant.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question gold-text">How long does ASA skill training take? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Course durations vary by track. Digital skills courses typically run 4-8 weeks, professional vocational courses 8-12 weeks, and language courses 12-16 weeks. All courses include practical projects.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question gold-text">How do I sell my products on the AGL Online Shop? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>Once you complete AEP registration and product quality verification, you can list your items in the relevant category (Food, Clothing, Shelter, Healthcare, or Education). AGL handles marketing and delivery logistics.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question gold-text">Are there any monthly fees after joining? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer"><p>No monthly membership fees. AGL operates on a revenue-sharing model where a small percentage is deducted only when you make a sale through the platform. No sale means no charge.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PRIVACY POLICY -->
+    <section id="privacy-policy" class="company-info white-bg">
+        <div class="main-container">
+            <div class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">🛡️ Privacy Policy</h3>
+                <p class="gold-text company-block-text">
+                    Anuprerona Global Limited (AGL) values your privacy.
+                    Personal information collected through this website,
+                    AEP Registration, ASA and AGL Online Shop is used only
+                    for official organizational purposes.
+                    We never sell, share or misuse your information except
+                    where required by law.
+                </p>
+                <div class="doc-block maroon-bg border-gold">
+                    <h4 class="gold-text doc-title">📄 Official Privacy Policy</h4>
+                    <p class="gold-text doc-status">Download our latest Privacy Policy.</p>
+                    <div class="doc-actions">
+                        <a href="documents/privacy-policy.pdf" download class="doc-btn download-btn gold-text border-gold">⬇️ Download Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact-agl" class="company-info white-bg">
+        <div class="main-container">
+            <div class="company-block forest-green-border">
+                <h3 class="gold-text company-block-title">📞 Contact with AGL</h3>
+                <div class="contact-info gold-text" style="margin-bottom:25px;">
+                    <p><strong>🏢 Corporate Office:</strong> 50/C, Jheelpar, Uttar Mugda, Dhaka-1214</p>
+                    <p><strong>🏢 Dhaka Office:</strong> 33/B, SA Bhaban, Mayakanon, Bashabo, Dhaka-1214</p>
+                    <p><strong>🏢 Chattogram Office:</strong> Akbar Shah, City Gate, Chattogram-4207</p>
+                    <p><strong>📞 Hotline:</strong> +8801901-372303</p>
+                    <p><strong>✉️ Email:</strong> info@anuprerona.com</p>
+                    <p><strong>🌐 Website:</strong> www.anuprerona.com</p>
+                </div>
+                <h4 class="gold-text" style="margin-bottom:15px; font-size:1.2rem;">📨 Send us a Message</h4>
+                <form id="contactForm" onsubmit="handleContact(event)">
+                    <div class="contact-form-grid">
+                        <div class="aep-field">
+                            <label class="gold-text" for="cf-name">Full Name</label>
+                            <input type="text" id="cf-name" class="aep-input border-gold gold-text" required>
+                        </div>
+                        <div class="aep-field">
+                            <label class="gold-text" for="cf-email">Email Address</label>
+                            <input type="email" id="cf-email" class="aep-input border-gold gold-text" required>
+                        </div>
+                        <div class="aep-field">
+                            <label class="gold-text" for="cf-phone">Phone Number</label>
+                            <input type="tel" id="cf-phone" class="aep-input border-gold gold-text" required>
+                        </div>
+                        <div class="aep-field">
+                            <label class="gold-text" for="cf-subject">Subject</label>
+                            <select id="cf-subject" class="aep-input border-gold gold-text" required>
+                                <option value="">-- Select Subject --</option>
+                                <option value="aep">AEP Registration Query</option>
+                                <option value="asa">ASA Course Inquiry</option>
+                                <option value="shop">Shop / Product Question</option>
+                                <option value="partnership">Business Partnership</option>
+                                <option value="general">General Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="aep-field full-width">
+                            <label class="gold-text" for="cf-message">Your Message</label>
+                            <textarea id="cf-message" class="aep-input border-gold gold-text" required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="cta-btn maroon-bg gold-text border-gold" style="margin-top:15px; width:100%;">📤 Send Message</button>
+                </form>
+                <div id="contactSuccess" class="aep-confirmation forest-green-bg border-gold" style="display:none; margin-top:20px;">
+                    <h3 class="gold-text">✅ Message Sent!</h3>
+                    <p class="gold-text">Thank you for reaching out. Our team will respond within 24-48 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- NEWSLETTER BAR TEMPLATE -->
+    <section class="newsletter-bar">
+        <div class="newsletter-inner">
+            <h3 class="gold-text">📬 Stay Updated with AGL</h3>
+            <p class="gold-text">Get the latest news, program updates, and success stories delivered to your inbox.</p>
+            <form class="newsletter-form" id="newsletterForm" onsubmit="handleNewsletter(event)">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+            <div class="newsletter-success gold-text" id="newsletterSuccess">✅ Thank you for subscribing! You'll hear from us soon.</div>
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="forest-green-bg border-top-gold">
+        <div class="main-container footer-grid">
+            <div class="footer-col">
+                <h4 class="gold-text border-bottom-gold">🏢 Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#about-agl" class="gold-text">📖 About AGL</a></li>
+                    <li><a href="#vision-mission" class="gold-text">🌟 Vision & Mission</a></li>
+                    <li><a href="#administration-governance" class="gold-text">🏛️ Administration & Governance</a></li>
+                    <li><a href="#documentation-transparency" class="gold-text">📂 Documentation & Transparency</a></li>
+                    <li><a href="#constitution" class="gold-text">📜 Constitution of AGL</a></li>
+                    <li><a href="#financial-transparency" class="gold-text">📊 Financial Dashboard</a></li>
+                    <li><a href="#agl-journey" class="gold-text">🛣️ AGL Journey</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="gold-text border-bottom-gold">🚀 Programs & Academy</h4>
+                <ul class="footer-links">
+                    <li><a href="#aep-register" class="gold-text">🎓 AEP (Entrepreneur Program)</a></li>
+                    <li><a href="#asa-academy" class="gold-text">💻 ASA (Skill Academy)</a></li>
+                    <li><a href="#web-solution" class="gold-text">🌐 Web Solution</a></li>
+                    <li><a href="#domain-services" class="gold-text">🌐 Domain Registration</a></li>
+                    <li><a href="#hosting-services" class="gold-text">🖥️ Web Hosting</a></li>
+                    <li><a href="#panel-services" class="gold-text">⚙️ Control Panel</a></li>
+                    <li><a href="#agl-shop" class="gold-text">🛒 AGL Online Shop</a></li>
+                    <li><a href="#shop-food" class="gold-text">🍔 Anuprerona Food</a></li>
+                    <li><a href="#shop-clothing" class="gold-text">👔 Anuprerona Clothing</a></li>
+                    <li><a href="#shop-shelter" class="gold-text">🏢 Anuprerona Shelter</a></li>
+                    <li><a href="#shop-healthcare" class="gold-text">❤️ Anuprerona Healthcare</a></li>
+                    <li><a href="#shop-education" class="gold-text">🎯 Anuprerona Education</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="gold-text border-bottom-gold">🛡️ Support & Follow Us</h4>
+                <div class="footer-social-box">
+                    <p class="gold-text" style="margin-bottom:10px;">Visit Our Official Platforms:</p>
+                    <div class="footer-social-icons">
+                        <a href="https://facebook.com/anupreronaagltv" target="_blank" class="gold-text"><i class="fab fa-facebook"></i> Facebook</a><br>
+                        <a href="https://youtube.com/@anupreronatv" target="_blank" class="gold-text"><i class="fab fa-youtube"></i> YouTube</a><br>
+                        <a href="https://tiktok.com/@anupreronaofficial" target="_blank" class="gold-text"><i class="fab fa-tiktok"></i> TikTok</a><br>
+                        <a href="https://linkedin.com/company/anuprerona-global-limited" target="_blank" class="gold-text"><i class="fab fa-linkedin"></i> LinkedIn</a><br>
+                        <a href="https://linktr.ee/join.anupreronagl" target="_blank" class="gold-text"><i class="fas fa-link"></i> Linktree</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 class="gold-text border-bottom-gold">📞 Contact Us</h4>
+                <div class="contact-info gold-text">
+                    <p><strong>🏢 Corporate Office:</strong> 50/C, Jheelpar, Uttar Mugda, Dhaka-1214</p>
+                    <p><strong>🏢 Dhaka Office:</strong> 33/B, SA Bhaban, Mayakanon, Bashabo, Dhaka-1214</p>
+                    <p><strong>🏢 Chattogram Office:</strong> Akbar Shah, City Gate, Chattogram-4207</p>
+                    <p>🗺️ <a href="https://bit.ly/Anuprerona" target="_blank" class="gold-text">Google Map Location</a></p>
+                    <p>📞 Hotline: +8801901-372303</p>
+                    <p>✉️ Email: info@anuprerona.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-bar maroon-bg border-top-gold">
+            <div class="main-container">
+                <p class="gold-text">© 2026 <strong>Anuprerona Global Limited (AGL)</strong>. All Rights Reserved.</p>
+                <p class="gold-text" style="font-size:12px; margin-top:5px;">Vision: One Brand. One Name. One Network. | Mission: Empowering Youth Through Work.</p>
+                <p class="gold-text" style="font-size:11px;">Developed by Team Anuprerona</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const nav = document.getElementById('navLinks');
+            const overlay = document.getElementById('navOverlay');
+            nav.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+        }
+
+        // Mobile Dropdown Toggle
+        document.querySelectorAll('.dropdown > a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    this.parentElement.classList.toggle('active');
+                }
+            });
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768 && !this.parentElement.classList.contains('dropdown')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Search Overlay
+        function toggleSearch() {
+            const overlay = document.getElementById('searchOverlay');
+            overlay.classList.toggle('active');
+            if (overlay.classList.contains('active')) {
+                document.getElementById('searchInput').focus();
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                alert('Search functionality will be implemented with backend integration.\nYou searched for: ' + this.value);
+                toggleSearch();
+            }
+        });
+
+        // Scroll to Top Button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Date Display
+        function updateDates() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('english-date').textContent = now.toLocaleDateString('en-US', options);
+
+            const banglaDays = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+            const banglaMonths = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+            const bnNum = (n) => n.toString().replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+            document.getElementById('bangla-date').textContent = banglaDays[now.getDay()] + ', ' + bnNum(now.getDate()) + ' ' + banglaMonths[now.getMonth()] + ' ' + bnNum(now.getFullYear());
+        }
+        updateDates();
+
+        // AEP Form Handling
+        const aepSelect = document.getElementById('aep-program-select');
+        const googleLinkBox = document.getElementById('aep-google-link-box');
+        const googleLink = document.getElementById('aep-google-link');
+        const biodataForm = document.getElementById('aep-biodata-form');
+        const confirmation = document.getElementById('aep-confirmation');
+
+        aepSelect.addEventListener('change', function() {
+            const selected = this.options[this.selectedIndex];
+            const link = selected.getAttribute('data-link');
+            if (link) {
+                googleLinkBox.style.display = 'block';
+                googleLink.href = link;
+                biodataForm.style.display = 'block';
+                confirmation.style.display = 'none';
+            } else {
+                googleLinkBox.style.display = 'none';
+                biodataForm.style.display = 'none';
+                confirmation.style.display = 'none';
+            }
+        });
+
+        biodataForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('aep-name').value;
+            confirmation.innerHTML = '<h3 class="gold-text">✅ Registration Submitted!</h3><p class="gold-text">Thank you, <strong>' + name + '</strong>. Your AEP registration has been received. Our team will contact you shortly.</p>';
+            confirmation.style.display = 'block';
+            biodataForm.reset();
+            googleLinkBox.style.display = 'none';
+            aepSelect.value = '';
+        });
+
+        // Document Upload Simulation
+        document.querySelectorAll('.doc-upload-input').forEach(input => {
+            input.addEventListener('change', function() {
+                const docType = this.getAttribute('data-doc');
+                const statusEl = document.getElementById('status-' + docType);
+                if (this.files && this.files[0]) {
+                    statusEl.textContent = '✅ Document uploaded: ' + this.files[0].name;
+                    statusEl.style.color = '#90EE90';
+                }
+            });
+        });
+
+        // Person Photo Upload & Download Functionality
+        document.querySelectorAll('.person-upload-input').forEach(input => {
+            input.addEventListener('change', function() {
+                const personId = this.getAttribute('data-person');
+                const statusEl = document.getElementById('status-' + personId);
+                const photoImg = document.getElementById('photo-' + personId);
+                const downloadBtn = document.getElementById('download-' + personId);
+
+                if (this.files && this.files[0]) {
+                    const file = this.files[0];
+                    const fileURL = URL.createObjectURL(file);
+
+                    // Update status
+                    statusEl.textContent = '✅ Photo uploaded: ' + file.name;
+                    statusEl.style.color = '#90EE90';
+
+                    // Update image preview
+                    if (photoImg) {
+                        photoImg.src = fileURL;
+                        photoImg.style.display = 'block';
+                        // Remove placeholder if exists
+                        const placeholder = photoImg.parentElement.querySelector('.photo-placeholder');
+                        if (placeholder) placeholder.remove();
+                    }
+
+                    // Update download button to use the uploaded file
+                    if (downloadBtn) {
+                        downloadBtn.href = fileURL;
+                        downloadBtn.setAttribute('download', personId + '-photo.jpg');
+                    }
+                }
+            });
+        });
+
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.company-block, .shop-block').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    
+        // ===== TEMPLATE JS ADDITIONS =====
+
+        // Testimonial Carousel
+        let currentSlide = 0;
+        const totalSlides = 4;
+        function moveCarousel(dir) {
+            currentSlide = (currentSlide + dir + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+        function goToSlide(n) {
+            currentSlide = n;
+            updateCarousel();
+        }
+        function updateCarousel() {
+            const track = document.getElementById('testimonialTrack');
+            if (track) track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+            document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+        // Auto-play
+        setInterval(() => { currentSlide = (currentSlide + 1) % totalSlides; updateCarousel(); }, 5000);
+
+        // Stats Counter Animation
+        function animateCounters() {
+            document.querySelectorAll('.stat-number').forEach(el => {
+                const target = parseInt(el.getAttribute('data-target'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) { current = target; clearInterval(timer); }
+                    el.textContent = Math.floor(current).toLocaleString() + '+';
+                }, 16);
+            });
+        }
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.3 });
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) statsObserver.observe(statsSection);
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const item = this.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Lightbox
+        function openLightbox(el, caption) {
+            const img = el.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            if (lightbox && img) {
+                lightboxImg.src = img.src;
+                lightboxCaption.textContent = caption || '';
+                lightbox.classList.add('active');
+            }
+        }
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox) lightbox.classList.remove('active');
+        }
+
+        // Modal
+        function openModal(title, body) {
+            const modal = document.getElementById('aglModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            if (modalTitle) modalTitle.textContent = title || 'Announcement';
+            if (modalBody) modalBody.innerHTML = body || '<p>Content here.</p>';
+            if (modal) modal.classList.add('active');
+        }
+        function closeModal() {
+            const modal = document.getElementById('aglModal');
+            if (modal) modal.classList.remove('active');
+        }
+        document.getElementById('aglModal')?.addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Newsletter
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const success = document.getElementById('newsletterSuccess');
+            if (success) {
+                success.style.display = 'block';
+                e.target.reset();
+                setTimeout(() => { success.style.display = 'none'; }, 4000);
+            }
+        }
+
+        // Contact Form
+        function handleContact(e) {
+            e.preventDefault();
+            const success = document.getElementById('contactSuccess');
+            const form = document.getElementById('contactForm');
+            if (success) {
+                success.style.display = 'block';
+                if (form) form.style.display = 'none';
+                setTimeout(() => {
+                    success.style.display = 'none';
+                    if (form) form.style.display = 'block';
+                }, 5000);
+            }
+        }
+
+        // AEP Card Selector
+        function selectAEP(program) {
+            const select = document.getElementById('aep-program-select');
+            if (select) {
+                select.value = program;
+                select.dispatchEvent(new Event('change'));
+                document.getElementById('aep-register').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Scroll Reveal
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    </script>
+
+    <!-- MODAL TEMPLATE -->
+    <div class="agl-modal" id="aglModal">
+        <div class="agl-modal-content">
+            <div class="agl-modal-header">
+                <h3 class="gold-text" id="modalTitle">Announcement</h3>
+                <button class="agl-modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="agl-modal-body" id="modalBody">
+                <p>Modal content goes here.</p>
+            </div>
+            <div class="agl-modal-footer">
+                <button class="modal-btn modal-btn-secondary" onclick="closeModal()">Close</button>
+                <button class="modal-btn modal-btn-primary" onclick="closeModal()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX TEMPLATE -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+        <img src="" alt="" class="lightbox-img" id="lightboxImg">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+</body>
+</html>
